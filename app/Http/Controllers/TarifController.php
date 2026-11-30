@@ -16,7 +16,7 @@ class TarifController extends Controller
     public function lihat()
     {
         $daftarTarif = Tarif::orderBy('zona')->get();
-        return view('tarif.lihat', compact('daftarTarif'));
+        return view('lihat.lihat', compact('daftarTarif'));
     }
 
     public function update(Request $request, Tarif $tarif)

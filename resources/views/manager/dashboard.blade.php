@@ -8,7 +8,7 @@
             <div>
                 <span class="dashboard-eyebrow">MANAGER PANEL</span>
                 <h1>Dashboard Manager</h1>
-                <p>Halo, {{ request()->user()->nama }}. Pilih fitur yang ingin kamu kelola.</p>
+                <p>Halo, {{ request()->user()->nama }}. Pilih fitur yang ingin kamu akses.</p>
             </div>
         </div>
 
@@ -25,9 +25,27 @@
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
+            <a href="{{ route('staf.index') }}" class="dashboard-card">
+                <span class="dashboard-card-icon" aria-hidden="true">KR</span>
+                <span class="dashboard-card-content"><strong>Karyawan</strong><small>Lihat akun Admin dan Manager.</small></span>
+                <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="{{ route('paket.index') }}" class="dashboard-card">
+                <span class="dashboard-card-icon" aria-hidden="true">PK</span>
+                <span class="dashboard-card-content"><strong>Paket</strong><small>Lihat data paket dan riwayat pengiriman.</small></span>
+                <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
+            </a>
+
             <a href="{{ route('manager.tarif.index') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">TR</span>
                 <span class="dashboard-card-content"><strong>Tarif</strong><small>Kelola tarif pengiriman per zona.</small></span>
+                <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="{{ route('import.csv.index') }}" class="dashboard-card">
+                <span class="dashboard-card-icon" aria-hidden="true">CSV</span>
+                <span class="dashboard-card-content"><strong>Import CSV</strong><small>Impor perubahan tarif zona.</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 

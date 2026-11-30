@@ -7,9 +7,11 @@
     <div class="customer-heading">
         <div>
             <h1>Daftar Paket</h1>
-            <p>Kelola dan pantau pengiriman PaketIN.</p>
+            <p>{{ request()->user()->role === 'admin' ? 'Kelola dan pantau pengiriman PaketIN.' : 'Lihat data paket dan pantau riwayat pengiriman.' }}</p>
         </div>
-        <button type="button" class="customer-add" data-open-package-create>Input Paket</button>
+        @if (request()->user()->role === 'admin')
+            <button type="button" class="customer-add" data-open-package-create>Input Paket</button>
+        @endif
     </div>
 
     @if (session('sukses'))
@@ -56,6 +58,7 @@
 </section>
 
 {{-- MODAL INPUT PAKET --}}
+@if (request()->user()->role === 'admin')
 <div class="form-modal-backdrop" id="packageCreateModal" data-form-url="{{ route('paket.create') }}" data-open-on-load="{{ ($errors->any() || session('perlu_zona_manual')) ? 'true' : 'false' }}" aria-hidden="true" hidden>
     <section class="form-modal-card package-create-card" role="dialog" aria-modal="true" aria-labelledby="packageFormTitle">
         <div class="form-modal-header">
@@ -176,4 +179,5 @@
         </form>
     </section>
 </div>
+@endif
 @endsection

@@ -2,7 +2,7 @@
 
 **## 1. Ringkasan**
 
-PaketIN adalah sistem pengelolaan paket yang dibuat untuk perusahaan ekspedisi milik Pak Dedi. Sistem ini nantinya akan digunakan oleh pemilik dari ekspedisi (manajer), admin, kurir, serta penerima yang ingin melacak barang miliknya. Masalah utama yang terjadi sekarang adalah banyaknya proses pengelolaan paket yang masih manual sehingga banyak proses yang tidak tercatat atau terekap dengan baik dan menyebabkan kerugian, serta penerima harus menunggu admin terlebih dahulu untuk mengetahui posisi paketnya, dan kurir yang membawa terlalu banyak paket sehingga menyebabkan keterlambatan pengantaran. Alur yang saya buat adalah ketika barang pertama kali datang, admin mencatatkan data barang tersebut ke dalam sistem. Setelah data barang masuk, sistem menentukan zona tujuan, membulatkan berat barang ke atas per 1kg, menghitung ongkos kirimnya, lalu membuat nomor resi dengan status diterima. Setelah itu admin mengubah statusnya menjadi transit dan menugaskan kurir untuk mengirim barang tersebut (setiap kurir dibatasi muatannya sebanyak 20 dan kurir yang tidak aktif tidak bisa mengirim barang), dan saat ditugaskan status barang otomatis menjadi dikirim. Kurir menyerahkan paketnya ke penerima dan mengubah statusnya menjadi terkirim. Jika kurir gagal bertemu dengan penerima maka kurir mengubah statusnya menjadi gagal kirim, sehingga admin harus menugaskan ulang. Jika sudah 2 kali gagal dalam pengiriman, maka admin mengubah statusnya menjadi retur dan barang dikembalikan kepada pengirim.
+PaketIN adalah sistem pengelolaan paket untuk perusahaan ekspedisi milik Pak Dedi. Sistem digunakan oleh Admin, Manager, Kurir, serta penerima yang ingin melacak paket. Alur operasional dimulai ketika Admin mencatat paket. Sistem menentukan zona tujuan, membulatkan berat ke atas per 1 kg, menghitung ongkos kirim, lalu membuat nomor resi dengan status Diterima. Admin memproses paket ke Transit dan menugaskan kurir. Setiap kurir dibatasi maksimal 20 paket berstatus Dikirim dan kurir nonaktif tidak dapat menerima penugasan. Kurir kemudian memperbarui status menjadi Terkirim atau Gagal Kirim. Jika pengiriman gagal dua kali, Admin dapat mengubah status paket menjadi Retur. Admin dan Manager melihat sumber data operasional yang sama; Admin mengelola data operasional, sedangkan Manager memiliki akses baca untuk data tersebut dan kewenangan mengubah tarif serta melihat laporan.
 
 **## 2. Teknologi**
 
@@ -44,7 +44,7 @@ Dibuat untuk Windows dengan XAMPP. Pastikan MySQL pada XAMPP menyala.
 
    ```env
    WILAYAH_URL=https://ukksmkn1katapang.next-it.co.id/ekspedisi
-   WILAYAH_API_KEY=lVWMc6V2SXhkeXjRMioax61WUuRhy2VW
+   WILAYAH_API_KEY=
    KURIR_PASSWORD_SEMENTARA=Kurir12345
    ```
 
@@ -69,12 +69,13 @@ Jangan menjalankan `php artisan migrate:fresh` pada database yang datanya masih 
 
 **## 4. Cara memasang APK**
 
-1\. Ambil APK yang sudah dibuild dari folder /apk di repository.
+1\. Ambil APK yang sudah dibuild dari project Android terpisah. File APK tidak disertakan dalam arsip Laravel ini.
 2\. Pindahkan file APK ke HP Android, lalu pasang.
 3\. Pastikan HP dan laptop server terhubung ke jaringan Wi-Fi yang sama.
 4\. Di laptop, jalankan ipconfig dan cari alamat IPv4 yang dipakai laptop.
 5\. Buka aplikasi PaketIN di HP. Pada halaman login, pilih Atur alamat server, lalu isi alamat server laptop, misalnya http://192.168.1.10:8000.
-7\. Jika HP belum bisa terhubung, periksa jaringan dan izin Windows Firewall untuk port 8000.
+6\. Jika HP belum bisa terhubung, periksa jaringan dan izin Windows Firewall untuk port 8000.
+
 
 **## 5. Akun uji**
 
@@ -83,7 +84,8 @@ Manajer = manager | manager123
 Kurir = KUR-01 sampai KUR-08 | Kurir12345
 
 Password kurir merupakan password sementara dan harus diganti saat login pertama.  
-Password akun yang sudah ada tidak otomatis diubah oleh StafSeeder.
+Password akun yang sudah ada tidak otomatis diubah oleh StafSeeder.  
+Akun uji di atas hanya untuk pengembangan lokal; jangan gunakan kredensial bawaan tersebut pada server publik atau production.
 
 **## 6. Letak berkas**
 
@@ -96,7 +98,9 @@ Password akun yang sudah ada tidak otomatis diubah oleh StafSeeder.
 - Seeder paket historis | `database/seeders/PaketHistorisSeeder.php`
 - Seeder data demo | `database/seeders/DemoSeeder.php`
 - Data CSV | `database/seeders/data/`
-- Pembaca CSV | `app/Services/CsvimportService.php`
+- Pembaca dan pendeteksi skema CSV | `app/Services/CsvimportService.php`
+- Pengelola import CSV lintas data | `app/Services/UniversalCsvImportService.php` dan `app/Http/Controllers/ImportCsvController.php`
+- Import dan validasi paket historis | `app/Services/PaketHistorisImportService.php`
 - Normalisasi nomor telepon | `app/Support/Telepon.php`
 - Validasi nomor telepon | `app/Rules/TeleponValid.php`
 - Layanan Pusat Wilayah | `app/Services/Wilayah.php`
@@ -109,13 +113,14 @@ Password akun yang sudah ada tidak otomatis diubah oleh StafSeeder.
 - Controller API Kurir | `app/Http/Controllers/Api/`
 - ERD | `docs/erd/`
 - UML (diagram status paket) | `docs/uml/`
-- APK untuk wawancara | `apk/`
-- Source Android Studio | Folder project Android yang disertakan di repositori
+- Source APK Android | Dikelola pada project Android terpisah dari arsip Laravel ini
 
 **## 7. Keputusan saya**
-Saat paket dibuat, nilai tarif per kg dan ongkir disimpan pada data paket. Jadi, kalau Manajer mengubah tarif, perubahan itu hanya dipakai untuk paket yang dibuat setelahnya. Ongkir paket lama tetap memakai nilai saat paket tersebut dicatat.
+Saat paket dibuat, nilai tarif per kg dan ongkir disimpan pada data paket. Jadi, kalau Manager mengubah tarif, perubahan itu hanya dipakai untuk paket yang dibuat setelahnya. Ongkir paket lama tetap memakai nilai saat paket tersebut dicatat.
 
-Aturan format telepon: Nomor hanya boleh di isi oleh angka, diawali 08, panjangnya 10 sampai 13 digit. Nomor yang berisi huruf, spasi,atau tanda lain, dan kurang dari 10 digit akan ditolak dengan pesan yang jelas.
+Data pelanggan, kurir, paket, riwayat, dan akun staf disimpan pada tabel sumber yang sama untuk Admin dan Manager. Perbedaan akses diterapkan melalui hak akses: Admin mengelola data operasional, Manager melihat data operasional saja, Admin melihat tarif, sedangkan Manager dapat melihat dan mengubah tarif. CSV staf masuk ke tabel `users` yang sudah digunakan untuk akun Admin dan Manager, bukan membuat tabel staf terpisah.
+
+Aturan format telepon: nomor harus diawali 08 dan panjangnya 10 sampai 13 digit. Nomor dengan format yang tidak sesuai akan ditolak. Nomor internasional dengan awalan +62 atau 62 dinormalisasi ke format 08 sebelum divalidasi.
 
 **## 8. Lembar self-check**
 
@@ -129,7 +134,7 @@ Aturan format telepon: Nomor hanya boleh di isi oleh angka, diawali 08, panjangn
 | 6 | Penugasan ke kurir (status menjadi Dikirim), batas 20 paket berstatus Dikirim per kurir pada saat yang sama; kurir nonaktif tidak bisa ditugaskan. | Ya | Uji kurir dengan 20 paket Dikirim: penugasan paket ke-21 ditolak. Uji penugasan kepada kurir nonaktif juga ditolak. |
 | 7 | Cek resi publik tanpa login, telepon disamarkan di server. | Ya | Uji Cek Resi untuk nomor resi yang tersedia. Hasil menampilkan nomor telepon tersamarkan dan tidak mengirimkan nomor lengkap pada data yang ditampilkan. |
 | 8 | Biaya COD 2% (minimum Rp2.000) dibayar pengirim; setoran COD dicatat Admin per paket (hanya paket COD Terkirim, tidak dua kali); rekap COD per kurir belum/sudah disetor (di laporan Manajer). | Ya | Uji biaya COD Rp50.000 menghasilkan minimum Rp2.000 dan Rp150.000 menghasilkan Rp3.000. Setoran untuk paket COD Terkirim berhasil dicatat, duplikasi ditolak, dan jumlah sudah/belum disetor dicocokkan dengan data uji. |
-| 9 | Laporan pengiriman dan pendapatan per zona per periode (menurut tanggal masuk); hak akses: tarif hanya bisa diubah Manajer, laporan hanya Manajer (peran lain ditolak, juga bila halaman dibuka lewat alamat langsung), data pelanggan dan kurir hanya diubah Admin. | Tidak | Uji middleware menunjukkan halaman laporan hanya dapat diakses Manajer dan perubahan data pelanggan/kurir hanya Admin. Namun route `tarif.update` masih mengizinkan Admin, sehingga ketentuan hak akses tarif belum terpenuhi sepenuhnya. |
+| 9 | Laporan pengiriman dan pendapatan per zona per periode (menurut tanggal masuk); hak akses: tarif hanya bisa diubah Manager, laporan hanya Manager, data pelanggan dan kurir hanya diubah Admin. | Tidak | Pemeriksaan source menunjukkan route ubah tarif berada di middleware Manager, Admin hanya memiliki halaman baca tarif, dan data operasional dibagikan untuk dibaca kedua role. Pengujian runtime setelah perubahan ini masih perlu dilakukan. |
 | 10 | Data awal CSV diimpor: resi ganda menjadi satu, paket tanpa berat bertanda "perlu verifikasi", telepon dirapikan. | Ya | Uji hasil impor: jumlah resi unik diperiksa, paket tanpa berat ditemukan dan ditandai `perlu_verifikasi`, serta nomor telepon pelanggan, kurir, dan penerima diperiksa hasil normalisasinya. |
 | 11 | Integrasi Pusat Wilayah (dengan API key), fallback zona manual bila layanan mati atau kota tidak dikenal. | Ya | Uji kondisi layanan/hasil zona tidak tersedia sehingga pencarian mengembalikan zona kosong. Input zona manual dapat digunakan untuk menyimpan paket dan paket diberi penanda zona manual. |
 | 12 | Akun kurir lengkap (APK): dibuat Admin, login dengan kode kurir (KUR-01 dst.), password minimal 8 karakter, wajib ganti password saat login pertama, ganti password, lupa password direset Admin (wajib ganti saat login berikutnya), logout. | Tidak | Login kurir, kewajiban ganti password, penggantian password, dan reset password Admin telah diperiksa melalui pengujian backend. Verifikasi logout dengan token yang sama dan pengujian seluruh alur langsung dari APK belum selesai dipastikan. |
@@ -148,13 +153,16 @@ Aturan format telepon: Nomor hanya boleh di isi oleh angka, diawali 08, panjangn
 
 **## 9. Belum selesai / keterbatasan**
 
-1. **Hak akses perubahan tarif:** route `tarif.update` masih menggunakan middleware yang mengizinkan Admin, padahal sesuai soal hanya Manajer yang boleh mengubah tarif. Route ini perlu diperbaiki dan diuji kembali.
-2. **Daftar paket Kurir:** endpoint daftar paket API jika dipanggil tanpa filter masih mengembalikan paket dengan beberapa status. Ketentuan soal meminta Kurir hanya melihat paket berstatus `Dikirim`; filter perlu dipastikan berlaku di sisi server dan bukan hanya pada tampilan APK.
-3. **Logout Kurir:** pengujian melalui HTTP Kernel belum memberikan hasil token yang konsisten antara token yang dibuat dan token yang dikenali request. Karena itu, logout belum dinyatakan terverifikasi sepenuhnya.
-4. **Pengujian APK:** pengujian backend untuk sebagian fungsi Kurir sudah dilakukan, tetapi alur langsung pada perangkat Android—termasuk login, ganti password, daftar paket, perubahan status, daftar COD, total belum disetor, dan logout—masih perlu diverifikasi.
-5. **Pengujian lengkap input paket:** mekanisme generator resi dan perhitungan telah diperiksa, tetapi pengujian form input untuk seluruh variasi validasi telepon dan simulasi pergantian tanggal pada saat reset nomor urut belum dibuktikan ulang.
+1. **Verifikasi hak akses setelah pembaruan:** struktur route sudah memisahkan akses baca dan ubah untuk Admin/Manager, tetapi perlu diuji kembali melalui browser menggunakan kedua akun, termasuk percobaan membuka URL aksi secara langsung.
+2. **Pengujian import CSV:** fitur universal sudah ditambahkan untuk karyawan/staf, kurir, pelanggan, tarif, dan riwayat paket. Pengujian end-to-end pada database MySQL project perlu dilakukan setelah source dijalankan di lingkungan XAMPP.
+3. **Format CSV paket Dikirim:** file contoh `seed_paket_dikirim.csv` yang hanya memiliki kode kurir, data penerima, zona, berat, dan layanan belum dapat diimpor langsung. File tersebut tidak memuat pengirim/pelanggan, nomor resi, dan tanggal penerimaan yang diperlukan oleh struktur tabel paket. Tambahkan kolom yang dibutuhkan atau tentukan pemetaan pengirim terlebih dahulu; sistem tidak akan menebak data tersebut.
+4. **Daftar paket Kurir:** endpoint daftar paket API jika dipanggil tanpa filter masih perlu dipastikan hanya mengembalikan paket berstatus `Dikirim` sesuai ketentuan.
+5. **Logout dan pengujian APK:** logout Kurir dan alur langsung pada perangkat Android—termasuk login, ganti password, daftar paket, perubahan status, daftar COD, total belum disetor, dan logout—masih perlu diverifikasi.
+6. **Pengujian lengkap input paket:** pengujian form input untuk seluruh variasi validasi telepon dan simulasi pergantian tanggal pada saat reset nomor urut belum dibuktikan ulang.
 
 **## 10. Referensi dan bantuan**
 
-ChatGPT: saya gunakan untuk bertanya tentang error, memahami beberapa bagian Laravel dan Kotlin, mencari ide pengujian, Saran kode saya cek lagi dengan source proyek dan pengujian, bukan langsung dipakai begitu saja.  
+ChatGPT: saya gunakan untuk membantu memahami error, bagian Laravel dan Kotlin, serta menyusun ide pengujian. Saran kode diperiksa kembali dengan source proyek dan pengujian.
 PHP Artisan Tinker: saya gunakan untuk mengecek route, service, controller, data paket, riwayat, perhitungan COD, dan beberapa respons API.
+
+Import CSV: satu halaman mengenali jenis data dari header, menampilkan pratinjau, dan memvalidasi data sebelum disimpan. Admin dapat mengimpor staf, kurir, pelanggan, dan riwayat paket. Manager dapat mengimpor tarif. Data hasil impor masuk ke tabel yang sama dengan data aplikasi, bukan tabel terpisah berdasarkan role.

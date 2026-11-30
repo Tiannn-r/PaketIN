@@ -552,3 +552,49 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (modal.dataset.openOnLoad === 'true') openModal(null, true);
 });
+
+
+/* MODAL IMPORT CSV DASHBOARD */
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.querySelector('[data-csv-modal]');
+    const openButton = document.querySelector('[data-open-csv-modal]');
+
+    if (!modal || !openButton) return;
+
+    const closeButton = modal.querySelector('[data-close-csv-modal]');
+
+    function openModal() {
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        document.body.classList.add('modal-open');
+
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        openButton.focus();
+    }
+
+    openButton.addEventListener('click', openModal);
+
+    if (closeButton) {
+        closeButton.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) {
+            closeModal();
+        }
+    });
+
+    if (modal.dataset.openOnLoad === 'true') {
+        openModal();
+    }
+});

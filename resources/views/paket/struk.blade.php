@@ -9,12 +9,14 @@
                 <h1>Detail Paket</h1>
                 <p>Nomor Resi: <strong>{{ $paket->no_resi }}</strong></p>
             </div>
-            @if ($paket->status === 'Diterima')
-                <button type="button" class="package-action-button is-primary" data-open-package-modal="transitModal">Proses ke Transit</button>
-            @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
-                <button type="button" class="package-action-button is-primary" data-open-package-modal="tugaskanModal">Pilih Kurir</button>
-            @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
-                <button type="button" class="package-action-button is-primary" data-open-package-modal="returModal">Ubah ke Retur</button>
+            @if (request()->user()->role === 'admin')
+                @if ($paket->status === 'Diterima')
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="transitModal">Proses ke Transit</button>
+                @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="tugaskanModal">Pilih Kurir</button>
+                @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="returModal">Ubah ke Retur</button>
+                @endif
             @endif
         </div>
 
@@ -72,12 +74,16 @@
                     <div class="package-detail-grid">
                         <div class="package-detail-item"><span>Jumlah yang Harus Disetor</span><strong>Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong></div>
                     </div>
-                    @if ($paket->status === 'Terkirim')
-                        <div class="package-detail-actions">
-                            <button type="button" class="package-action-button is-primary" data-open-package-modal="setoranModal">Catat Setoran COD</button>
-                        </div>
+                    @if (request()->user()->role === 'admin')
+                        @if ($paket->status === 'Terkirim')
+                            <div class="package-detail-actions">
+                                <button type="button" class="package-action-button is-primary" data-open-package-modal="setoranModal">Catat Setoran COD</button>
+                            </div>
+                        @else
+                            <p class="package-detail-note">Setoran hanya dapat dicatat setelah paket berstatus Terkirim.</p>
+                        @endif
                     @else
-                        <p class="package-detail-note">Setoran hanya dapat dicatat setelah paket berstatus Terkirim.</p>
+                        <p class="package-detail-note">Informasi setoran ditampilkan sebagai referensi. Pencatatan setoran dilakukan oleh Admin.</p>
                     @endif
                 @endif
             </section>
@@ -117,6 +123,7 @@
         </div>
     </section>
 
+    @if (request()->user()->role === 'admin')
     {{-- MODAL SETORAN COD --}}
     @if ($paket->status_pembayaran && !$paket->setoran && $paket->status === 'Terkirim')
         <div class="form-modal-backdrop" id="setoranModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
@@ -224,5 +231,6 @@
                 </form>
             </section>
         </div>
+    @endif
     @endif
     @endsection
