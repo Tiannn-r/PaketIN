@@ -51,6 +51,7 @@ Dibuat untuk Windows dengan XAMPP. Pastikan MySQL pada XAMPP menyala.
 6\. Buat application key dan jalankan migrasi:
 
    php artisan key:generate
+   
    php artisan migrate
 
 7\. Impor data awal sekaligus membuat akun staf, tarif, akun kurir, pelanggan, dan paket historis:
