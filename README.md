@@ -25,6 +25,7 @@ Dibuat untuk Windows dengan XAMPP. Pastikan MySQL pada XAMPP menyala.
 3\. Pasang dependency dan buat file `.env`:
 
    composer install
+   
    copy .env.example .env
 
    Jika menggunakan PowerShell, jalankan `Copy-Item .env.example .env`.
@@ -32,15 +33,20 @@ Dibuat untuk Windows dengan XAMPP. Pastikan MySQL pada XAMPP menyala.
 4\. Buat database bernama `paketin`, kemudian sesuaikan pengaturan database di `.env`:
 
    DB_CONNECTION=mysql
+   
    DB_HOST=127.0.0.1
+   
    DB_PORT=3306
+   
    DB_DATABASE=paketin
+   
    DB_USERNAME=root
+   
    DB_PASSWORD=
 
    Ubah username dan password jika pengaturan MySQL di komputer berbeda.
 
-5\. Isi alamat layanan Pusat Wilayah dan API key yang dibagikan panitia. Contoh pengaturannya:
+5\. Isi alamat layanan Pusat Wilayah dan API key yang diberikan. Contoh pengaturannya:
 
    ```env
    WILAYAH_URL=https://ukksmkn1katapang.next-it.co.id/ekspedisi
