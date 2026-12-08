@@ -8,12 +8,11 @@
         <div class="customer-heading">
             <div>
                 <h1>Data Kurir</h1>
-                <p>Kelola informasi kurir PaketIN.</p>
             </div>
 
             @if (request()->user()->role === 'admin')
                 <button type="button" class="customer-add" data-open-courier-modal>
-                    Tambah Kurir
+                    Tambah
                 </button>
             @endif
         </div>
@@ -48,7 +47,7 @@
                                 <td>{{ $kurir->kode }}</td>
                                 <td class="customer-name">{{ $kurir->nama }}</td>
                                 <td>{{ $kurir->telepon }}</td>
-                                <td>{{ $kurir->status ? 'Aktif' : 'Nonaktif' }}</td>
+                                <td><span class="package-status {{ $kurir->status ? 'badge-status--delivered' : 'badge-status--issue' }}">{{ $kurir->status ? 'Aktif' : 'Nonaktif' }}</span></td>
                                 <td>{{ $kurir->jumlah_paket_dikirim }}</td>
 
                                 @if (request()->user()->role === 'admin')
@@ -121,7 +120,7 @@
                     <div class="form-modal-grid">
                         <div class="form-modal-field">
                             <label for="courierName">Nama</label>
-                            <input type="text" id="courierName" name="nama" value="{{ old('nama') }}" placeholder="Nama kurir">
+                            <input type="text" id="courierName" name="nama" value="{{ old('nama') }}">
                             @error('nama')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror
@@ -129,7 +128,7 @@
 
                         <div class="form-modal-field">
                             <label for="courierPhone">Telepon</label>
-                            <input type="text" id="courierPhone" name="telepon" value="{{ old('telepon') }}" placeholder="Nomor telepon">
+                            <input type="text" id="courierPhone" name="telepon" value="{{ old('telepon') }}">
                             @error('telepon')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror
@@ -137,7 +136,7 @@
                     </div>
 
                     <p id="courierModalNote" class="courier-modal-note">
-                        Kode kurir dan password sementara dibuat otomatis setelah disimpan.
+                        Kode dan password sementara dibuat otomatis.
                     </p>
 
                     <div class="form-modal-actions">

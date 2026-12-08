@@ -7,10 +7,9 @@
     <div class="customer-heading">
         <div>
             <h1>Daftar Paket</h1>
-            <p>{{ request()->user()->role === 'admin' ? 'Kelola dan pantau pengiriman PaketIN.' : 'Lihat data paket dan pantau riwayat pengiriman.' }}</p>
         </div>
         @if (request()->user()->role === 'admin')
-            <button type="button" class="customer-add" data-open-package-create>Input Paket</button>
+            <button type="button" class="customer-add" data-open-package-create>Tambah Paket</button>
         @endif
     </div>
 
@@ -35,6 +34,15 @@
                 </thead>
                 <tbody data-page-items>
                     @forelse ($daftarPaket as $paket)
+                        @php
+                            $statusBadge = match ($paket->status) {
+                                'Terkirim' => 'badge-status--delivered',
+                                'Transit', 'Dikirim' => 'badge-status--transit',
+                                'Diterima' => 'badge-status--pending',
+                                'Gagal Kirim', 'Retur' => 'badge-status--issue',
+                                default => '',
+                            };
+                        @endphp
                         <tr data-page-item>
                             <td><a href="{{ route('paket.show', $paket) }}" class="package-resi-link">{{ $paket->no_resi }}</a></td>
                             <td class="customer-name">{{ $paket->pelanggan->nama }}</td>
@@ -43,7 +51,7 @@
                             <td>{{ $paket->zona ?? '-' }} @if ($paket->status_zona)(manual)@endif</td>
                             <td>{{ $paket->layanan }}</td>
                             <td>{{ $paket->status_pembayaran ? 'Rp' . number_format($paket->nilai_cod, 0, ',', '.') : '-' }}</td>
-                            <td>{{ $paket->status }} @if ($paket->perlu_verifikasi)<span class="badge-verifikasi">Perlu verifikasi</span>@endif</td>
+                            <td><span class="package-status {{ $statusBadge }}">{{ $paket->status }}</span> @if ($paket->perlu_verifikasi)<span class="badge-verifikasi">Perlu verifikasi</span>@endif</td>
                         </tr>
                     @empty
                         <tr>
@@ -63,8 +71,7 @@
     <section class="form-modal-card package-create-card" role="dialog" aria-modal="true" aria-labelledby="packageFormTitle">
         <div class="form-modal-header">
             <div>
-                <h2 id="packageFormTitle">Input Paket</h2>
-                <p>Masukkan informasi pengiriman baru.</p>
+                <h2 id="packageFormTitle">Tambah Paket</h2>
             </div>
         </div>
 
@@ -88,7 +95,7 @@
 
                 <div class="form-modal-field">
                     <label for="namaPenerima">Nama Penerima</label>
-                    <input type="text" id="namaPenerima" name="nama_penerima" value="{{ old('nama_penerima') }}" placeholder="Nama penerima">
+                    <input type="text" id="namaPenerima" name="nama_penerima" value="{{ old('nama_penerima') }}">
                     @error('nama_penerima')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
@@ -96,7 +103,7 @@
 
                 <div class="form-modal-field">
                     <label for="teleponPenerima">Telepon Penerima</label>
-                    <input type="text" id="teleponPenerima" name="telepon_penerima" value="{{ old('telepon_penerima') }}" placeholder="Nomor telepon">
+                    <input type="text" id="teleponPenerima" name="telepon_penerima" value="{{ old('telepon_penerima') }}">
                     @error('telepon_penerima')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
@@ -104,7 +111,7 @@
 
                 <div class="form-modal-field package-form-wide">
                     <label for="alamatPenerima">Alamat Penerima</label>
-                    <input type="text" id="alamatPenerima" name="alamat_penerima" value="{{ old('alamat_penerima') }}" placeholder="Alamat lengkap penerima">
+                    <input type="text" id="alamatPenerima" name="alamat_penerima" value="{{ old('alamat_penerima') }}">
                     @error('alamat_penerima')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
@@ -112,7 +119,7 @@
 
                 <div class="form-modal-field">
                     <label for="kotaTujuan">Kota Tujuan</label>
-                    <input type="text" id="kotaTujuan" name="kota_tujuan" value="{{ old('kota_tujuan') }}" placeholder="Kota tujuan">
+                    <input type="text" id="kotaTujuan" name="kota_tujuan" value="{{ old('kota_tujuan') }}">
                     @error('kota_tujuan')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
@@ -147,7 +154,7 @@
 
             <div class="form-modal-field package-cod-field" id="kolomNilaiCod" @if (!old('status_pembayaran')) hidden @endif>
                 <label for="nilaiCod">Nilai COD (Rp)</label>
-                <input type="number" id="nilaiCod" name="nilai_cod" min="1" value="{{ old('nilai_cod') }}" placeholder="Masukkan nilai COD">
+                <input type="number" id="nilaiCod" name="nilai_cod" min="1" value="{{ old('nilai_cod') }}">
                 @error('nilai_cod')
                     <small class="field-error">{{ $message }}</small>
                 @enderror
@@ -156,7 +163,7 @@
             @if (session('perlu_zona_manual') || old('zona_manual'))
                 <div class="package-zone-manual">
                     <strong>Zona Manual</strong>
-                    <p>Layanan Pusat Wilayah tidak menjawab. Silakan pilih zona tujuan.</p>
+                    <p>Pilih zona tujuan secara manual.</p>
                     <div class="form-modal-field">
                         <label for="zonaManual">Zona Tujuan</label>
                         <select name="zona_manual" id="zonaManual">

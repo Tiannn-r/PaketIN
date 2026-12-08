@@ -7,7 +7,6 @@
         <div class="customer-heading">
             <div>
                 <h1>Pengaturan Tarif</h1>
-                <p>Kelola tarif pengiriman berdasarkan zona tujuan.</p>
             </div>
 
             <a href="{{ route('dashboard') }}" class="customer-add">
@@ -46,7 +45,7 @@
                                         data-nama-zona="{{ $tarif->nama_zona }}"
                                         data-tarif="{{ $tarif->tarif_per_kg }}"
                                         data-update-url="{{route('manager.tarif.update', $tarif->zona) }}"
-                                    >Ubah Tarif</button>
+                                    >Ubah</button>
                                 </td>
                             </tr>
                         @empty
@@ -87,7 +86,7 @@
 
                 <div class="form-modal-field">
                     <label for="tarifPerKg">Tarif per Kg (Rp)</label>
-                    <input type="number" id="tarifPerKg" name="tarif_per_kg" value="{{ old('tarif_per_kg') }}" min="1" step="1" required placeholder="Masukkan tarif"
+                    <input type="number" id="tarifPerKg" name="tarif_per_kg" value="{{ old('tarif_per_kg') }}" min="1" step="1" required
                     >
                     @error('tarif_per_kg')
                         <small class="field-error">{{ $message }}</small>
@@ -96,7 +95,7 @@
 
                 <div class="form-modal-actions">
                     <button type="button" class="form-modal-cancel" data-close-tarif-modal>Batal</button>
-                    <button type="submit" class="form-modal-submit">Simpan Tarif</button>
+                    <button type="submit" class="form-modal-submit">Simpan</button>
                 </div>
             </form>
         </section>

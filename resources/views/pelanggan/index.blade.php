@@ -8,12 +8,11 @@
         <div class="customer-heading">
             <div>
                 <h1>Data Pelanggan</h1>
-                <p>Kelola informasi pelanggan PaketIN.</p>
             </div>
 
             @if (request()->user()->role === 'admin')
                 <button type="button" class="customer-add" data-open-customer-modal>
-                    Tambah Pelanggan
+                    Tambah
                 </button>
             @endif
         </div>
@@ -100,7 +99,7 @@
                     <div class="form-modal-grid">
                         <div class="form-modal-field">
                             <label for="customerName">Nama</label>
-                            <input type="text" id="customerName" name="nama" value="{{ old('nama') }}" placeholder="Nama pelanggan">
+                            <input type="text" id="customerName" name="nama" value="{{ old('nama') }}">
                             @error('nama')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror
@@ -108,7 +107,7 @@
 
                         <div class="form-modal-field">
                             <label for="customerPhone">Telepon</label>
-                            <input type="text" id="customerPhone" name="telepon" value="{{ old('telepon') }}" placeholder="Nomor telepon">
+                            <input type="text" id="customerPhone" name="telepon" value="{{ old('telepon') }}">
                             @error('telepon')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror
@@ -116,7 +115,7 @@
 
                         <div class="form-modal-field">
                             <label for="customerAddress">Alamat</label>
-                            <input type="text" id="customerAddress" name="alamat" value="{{ old('alamat') }}" placeholder="Alamat pelanggan">
+                            <input type="text" id="customerAddress" name="alamat" value="{{ old('alamat') }}">
                             @error('alamat')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror
@@ -124,7 +123,7 @@
 
                         <div class="form-modal-field">
                             <label for="customerCity">Kota</label>
-                            <input type="text" id="customerCity" name="kota" value="{{ old('kota') }}" placeholder="Kota">
+                            <input type="text" id="customerCity" name="kota" value="{{ old('kota') }}">
                             @error('kota')
                                 <small class="field-error">{{ $message }}</small>
                             @enderror

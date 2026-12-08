@@ -8,7 +8,7 @@
         <div class="customer-heading">
             <div>
                 <h1>Laporan Pengiriman</h1>
-                <p>Periode laporan: {{ $tanggalMulai }} sampai {{ $tanggalSelesai }}</p>
+                <p>{{ $tanggalMulai }} – {{ $tanggalSelesai }}</p>
             </div>
 
             <div class="report-heading-actions">
@@ -16,7 +16,7 @@
                     Kembali
                 </a>
                 <button type="button" class="customer-add" data-open-report-modal>
-                    Filter Periode
+                    Filter
                 </button>
             </div>
         </div>
@@ -217,7 +217,7 @@
                         Batal
                     </button>
                     <button type="submit" class="form-modal-submit">
-                        Tampilkan Laporan
+                        Terapkan
                     </button>
                 </div>
             </form>

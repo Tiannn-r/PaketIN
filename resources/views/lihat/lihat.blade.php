@@ -7,7 +7,7 @@
         <div class="customer-heading">
             <div>
                 <h1>Daftar Tarif</h1>
-                <p>Tarif per kg tiap zona (hanya Manajer yang dapat mengubah). Express +50%.</p>
+                <p>Tarif per kg tiap zona (Express +50%).</p>
             </div>
         </div>
 

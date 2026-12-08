@@ -11,21 +11,30 @@
             </div>
             @if (request()->user()->role === 'admin')
                 @if ($paket->status === 'Diterima')
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="transitModal">Proses ke Transit</button>
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="transitModal">Ke Transit</button>
                 @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="tugaskanModal">Pilih Kurir</button>
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="tugaskanModal">Tugaskan</button>
                 @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="returModal">Ubah ke Retur</button>
+                    <button type="button" class="package-action-button is-primary" data-open-package-modal="returModal">Set Retur</button>
                 @endif
             @endif
         </div>
 
         {{-- INFORMASI PENGIRIMAN --}}
+        @php
+            $detailBadge = match ($paket->status) {
+                'Terkirim' => 'badge-status--delivered',
+                'Transit', 'Dikirim' => 'badge-status--transit',
+                'Diterima' => 'badge-status--pending',
+                'Gagal Kirim', 'Retur' => 'badge-status--issue',
+                default => '',
+            };
+        @endphp
         <section class="package-detail-card">
             <div class="package-detail-heading">
                 <h2>Informasi Pengiriman</h2>
-                <span class="package-status">{{ $paket->status }}</span>
-                @if ($paket->perlu_verifikasi)<span class="badge-verifikasi">Perlu verifikasi (berat/zona belum lengkap)</span>@endif
+                <span class="package-status {{ $detailBadge }}">{{ $paket->status }}</span>
+                @if ($paket->perlu_verifikasi)<span class="badge-verifikasi">Perlu verifikasi</span>@endif
             </div>
             <div class="package-detail-grid">
                 <div class="package-detail-item"><span>Nomor Resi</span><strong>{{ $paket->no_resi }}</strong></div>
@@ -63,7 +72,7 @@
             <section class="package-detail-card package-cod-card">
                 <div class="package-detail-heading">
                     <h2>Setoran COD</h2>
-                    <span class="package-status">{{ $paket->setoran ? 'Sudah Disetor' : 'Belum Disetor' }}</span>
+                    <span class="package-status {{ $paket->setoran ? 'badge-status--delivered' : 'badge-status--pending' }}">{{ $paket->setoran ? 'Sudah Disetor' : 'Belum Disetor' }}</span>
                 </div>
                 @if ($paket->setoran)
                     <div class="package-detail-grid">
@@ -77,13 +86,13 @@
                     @if (request()->user()->role === 'admin')
                         @if ($paket->status === 'Terkirim')
                             <div class="package-detail-actions">
-                                <button type="button" class="package-action-button is-primary" data-open-package-modal="setoranModal">Catat Setoran COD</button>
+                                <button type="button" class="package-action-button is-primary" data-open-package-modal="setoranModal">Catat Setoran</button>
                             </div>
                         @else
-                            <p class="package-detail-note">Setoran hanya dapat dicatat setelah paket berstatus Terkirim.</p>
+                            <p class="package-detail-note">Setoran dicatat setelah status Terkirim.</p>
                         @endif
                     @else
-                        <p class="package-detail-note">Informasi setoran ditampilkan sebagai referensi. Pencatatan setoran dilakukan oleh Admin.</p>
+                        <p class="package-detail-note">Pencatatan setoran dilakukan oleh Admin.</p>
                     @endif
                 @endif
             </section>
@@ -100,10 +109,19 @@
                         </thead>
                         <tbody data-page-items>
                             @forelse ($paket->daftarRiwayat as $riwayat)
+                                @php
+                                    $riwayatBadge = match ($riwayat->status_ke) {
+                                        'Terkirim' => 'badge-status--delivered',
+                                        'Transit', 'Dikirim' => 'badge-status--transit',
+                                        'Diterima' => 'badge-status--pending',
+                                        'Gagal Kirim', 'Retur' => 'badge-status--issue',
+                                        default => '',
+                                    };
+                                @endphp
                                 <tr data-page-item>
                                     <td>{{ $riwayat->dibuat_pada?->format('d-m-Y H:i') ?? '-' }}</td>
                                     <td>{{ $riwayat->status_dari ?? '-' }}</td>
-                                    <td>{{ $riwayat->status_ke }}</td>
+                                    <td><span class="package-status {{ $riwayatBadge }}">{{ $riwayat->status_ke }}</span></td>
                                     <td>{{ $riwayat->tipe_pelaku }}: {{ $riwayat->nama_pelaku }}</td>
                                     <td>{{ $riwayat->catatan ?? '-' }}</td>
                                 </tr>
@@ -119,7 +137,7 @@
 
         {{-- TOMBOL BAGIAN BAWAH --}}
         <div class="package-footer-links">
-            <a href="{{ route('paket.index') }}" class="package-action-button">Daftar Paket</a>
+            <a href="{{ route('paket.index') }}" class="package-action-button">Kembali</a>
         </div>
     </section>
 
@@ -129,14 +147,14 @@
         <div class="form-modal-backdrop" id="setoranModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
             <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="setoranModalTitle">
                 <div class="form-modal-header">
-                    <div><h2 id="setoranModalTitle">Catat Setoran COD</h2><p>Konfirmasi setoran untuk paket ini.</p></div>
+                    <div><h2 id="setoranModalTitle">Catat Setoran COD</h2></div>
                 </div>
                 <form method="POST" action="{{ route('paket.setoran', $paket) }}">
                     @csrf
                     <p class="package-modal-note">Jumlah setoran: <strong>Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong></p>
                     <div class="form-modal-actions">
                         <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Catat Setoran</button>
+                        <button type="submit" class="form-modal-submit">Simpan</button>
                     </div>
                 </form>
             </section>
@@ -148,7 +166,7 @@
         <div class="form-modal-backdrop" id="transitModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
             <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="transitModalTitle">
                 <div class="form-modal-header">
-                    <div><h2 id="transitModalTitle">Proses ke Transit</h2><p>Proses paket ke tahap Transit.</p></div>
+                    <div><h2 id="transitModalTitle">Ke Transit</h2></div>
                 </div>
                 <form method="POST" action="{{ route('paket.transit', $paket) }}">
                     @csrf
@@ -157,11 +175,11 @@
                     @enderror
                     <div class="form-modal-field">
                         <label for="catatanTransit">Catatan (opsional)</label>
-                        <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}" placeholder="Masukkan catatan">
+                        <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}">
                     </div>
                     <div class="form-modal-actions">
                         <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Proses Transit</button>
+                        <button type="submit" class="form-modal-submit">Proses</button>
                     </div>
                 </form>
             </section>
@@ -173,7 +191,7 @@
         <div class="form-modal-backdrop" id="tugaskanModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
             <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="tugaskanModalTitle">
                 <div class="form-modal-header">
-                    <div><h2 id="tugaskanModalTitle">Tugaskan Kurir</h2><p>Pilih kurir untuk mengantarkan paket.</p></div>
+                    <div><h2 id="tugaskanModalTitle">Tugaskan Kurir</h2></div>
                 </div>
                 <form method="POST" action="{{ route('paket.tugaskan', $paket) }}">
                     @csrf
@@ -194,14 +212,14 @@
                     </div>
                     <div class="form-modal-field package-modal-spaced-field">
                         <label for="catatanTugaskan">Catatan (opsional)</label>
-                        <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}" placeholder="Masukkan catatan">
+                        <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}">
                         @error('catatan')
                             <small class="field-error">{{ $message }}</small>
                         @enderror
                     </div>
                     <div class="form-modal-actions">
                         <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Tugaskan Kurir</button>
+                        <button type="submit" class="form-modal-submit">Tugaskan</button>
                     </div>
                 </form>
             </section>
@@ -213,7 +231,7 @@
         <div class="form-modal-backdrop" id="returModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
             <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="returModalTitle">
                 <div class="form-modal-header">
-                    <div><h2 id="returModalTitle">Ubah ke Retur</h2><p>Paket sudah gagal dikirim sebanyak dua kali.</p></div>
+                    <div><h2 id="returModalTitle">Set Retur</h2><p>Gagal kirim 2 kali.</p></div>
                 </div>
                 <form method="POST" action="{{ route('paket.retur', $paket) }}">
                     @csrf
@@ -222,11 +240,11 @@
                     @enderror
                     <div class="form-modal-field">
                         <label for="catatanRetur">Catatan (opsional)</label>
-                        <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}" placeholder="Masukkan catatan">
+                        <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}">
                     </div>
                     <div class="form-modal-actions">
                         <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Ubah ke Retur</button>
+                        <button type="submit" class="form-modal-submit">Set Retur</button>
                     </div>
                 </form>
             </section>

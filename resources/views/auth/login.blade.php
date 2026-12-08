@@ -12,7 +12,7 @@
         <section class="login-intro">
             <div>
                 <h1>PaketIN<span>.</span></h1>
-                <p>Sistem operasional ekspedisi .</p>
+                <p>Sistem operasional ekspedisi.</p>
             </div>
 
             <div class="login-intro-footer">
@@ -23,14 +23,14 @@
         <section class="login-content">
             <div class="login-form-wrap">
                 <h2>Masuk</h2>
-                <p class="login-caption">Masukkan username dan password akun Anda.</p>
+                <p class="login-caption">Masuk ke akun Anda.</p>
 
                 <form action="{{ route('login') }}" method="POST">
                     @csrf
 
                     <div class="login-field">
                         <label for="username">Username</label>
-                        <input type="text" id="username" name="username" value="{{ old('username') }}" placeholder="Masukkan username" autocomplete="username"
+                        <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username"
                         >
                         @error('username')
                             <p class="login-error">{{ $message }}</p>
@@ -39,7 +39,7 @@
 
                     <div class="login-field">
                         <label for="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password"
+                        <input type="password" id="password" name="password" autocomplete="current-password"
                         >
                         @error('password')
                             <p class="login-error">{{ $message }}</p>
@@ -51,5 +51,5 @@
             </div>
         </section>
     </main>
-</bod >
+</body>
 </html>

@@ -12,7 +12,7 @@
             <div class="dashboard-heading-copy">
                 <span class="dashboard-eyebrow">ADMIN PANEL</span>
                 <h1>Dashboard Admin</h1>
-                <p>Halo, {{ request()->user()->nama }}. Pilih fitur yang ingin kamu kelola.</p>
+                <p>Halo, {{ request()->user()->nama }}.</p>
             </div>
 
             <button type="button" class="dashboard-import-trigger" data-open-csv-modal aria-haspopup="dialog" aria-controls="csvImportModal">
@@ -23,37 +23,37 @@
         <div class="dashboard-grid">
             <a href="{{ route('pelanggan.index') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">PL</span>
-                <span class="dashboard-card-content"><strong>Pelanggan</strong><small>Kelola data pelanggan.</small></span>
+                <span class="dashboard-card-content"><strong>Pelanggan</strong><small>Data pelanggan</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a href="{{ route('kurir.index') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">KR</span>
-                <span class="dashboard-card-content"><strong>Kurir</strong><small>Kelola data dan akun kurir.</small></span>
+                <span class="dashboard-card-content"><strong>Kurir</strong><small>Data &amp; akun kurir</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a href="{{ route('staf.index') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">ST</span>
-                <span class="dashboard-card-content"><strong>Karyawan</strong><small>Lihat akun Admin dan Manager.</small></span>
+                <span class="dashboard-card-content"><strong>Karyawan</strong><small>Akun Admin &amp; Manager</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a href="{{ route('paket.index') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">PK</span>
-                <span class="dashboard-card-content"><strong>Paket</strong><small>Kelola data dan pengiriman paket.</small></span>
+                <span class="dashboard-card-content"><strong>Paket</strong><small>Data &amp; pengiriman paket</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a href="{{ route('tarif.lihat') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">TR</span>
-                <span class="dashboard-card-content"><strong>Tarif</strong><small>Lihat tarif pengiriman per zona.</small></span>
+                <span class="dashboard-card-content"><strong>Tarif</strong><small>Tarif per zona</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a href="{{ route('password.ganti') }}" class="dashboard-card">
                 <span class="dashboard-card-icon" aria-hidden="true">GP</span>
-                <span class="dashboard-card-content"><strong>Ganti Password</strong><small>Ubah password akun Admin.</small></span>
+                <span class="dashboard-card-content"><strong>Ganti Password</strong><small>Ubah kata sandi</small></span>
                 <span class="dashboard-card-arrow" aria-hidden="true">↗</span>
             </a>
         </div>
@@ -68,10 +68,9 @@
 
             <form method="POST" action="{{ route('import.csv.preview') }}" enctype="multipart/form-data" class="csv-modal-upload-form">
                 @csrf
-                <label for="csvImportFile">Pilih file CSV</label>
+                <label for="csvImportFile">File CSV</label>
                 <input type="file" id="csvImportFile" name="file" accept=".csv,text/csv" required>
-                <p>Jenis data dikenali otomatis dari nama kolom CSV.</p>
-                <button type="submit" class="csv-modal-primary">Periksa CSV</button>
+                <button type="submit" class="csv-modal-primary">Periksa</button>
             </form>
 
             @if ($errors->any())
@@ -133,7 +132,7 @@
                         <form method="POST" action="{{ route('import.csv.store') }}" class="csv-modal-confirm-form">
                             @csrf
                             <input type="hidden" name="token" value="{{ $preview['token'] }}">
-                            <button type="submit" class="csv-modal-primary">Impor Data</button>
+                            <button type="submit" class="csv-modal-primary">Impor</button>
                         </form>
                     @endif
                 </div>

@@ -7,7 +7,7 @@
         <div class="customer-heading">
             <div>
                 <h1>Import CSV</h1>
-                <p>Unggah satu file. PaketIN mengenali jenis data dari nama kolom di dalam CSV, bukan dari nama file.</p>
+                <p>Jenis data dikenali otomatis dari nama kolom.</p>
             </div>
         </div>
 
@@ -16,9 +16,9 @@
                 <h2>Unggah Data</h2>
                 <p>
                     @if (request()->user()->role === 'manager')
-                        Akun Manager dapat mengimpor data tarif. Data operasional lainnya hanya dapat dilihat.
+                        Manager hanya dapat mengimpor tarif.
                     @else
-                        Akun Admin dapat mengimpor karyawan/staf, kurir, pelanggan, dan riwayat paket.
+                        Admin dapat mengimpor staf, kurir, pelanggan, dan paket.
                     @endif
                 </p>
             </div>
@@ -26,11 +26,11 @@
             <form method="POST" action="{{ route('import.csv.preview') }}" enctype="multipart/form-data" class="csv-import-form">
                 @csrf
                 <div class="csv-import-file-field">
-                    <label for="csvFile">Pilih file CSV</label>
+                    <label for="csvFile">File CSV</label>
                     <input type="file" id="csvFile" name="file" accept=".csv,text/csv" required>
-                    <small>Format .csv, ukuran maksimal 10 MB. Pastikan baris pertama berisi nama kolom.</small>
+                    <small>Maksimal 10 MB. Baris pertama wajib nama kolom.</small>
                 </div>
-                <button type="submit" class="customer-add">Periksa dan Pratinjau</button>
+                <button type="submit" class="customer-add">Periksa</button>
             </form>
 
             <div class="csv-import-supported">
@@ -144,14 +144,14 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="csv-import-footnote">Pratinjau menampilkan maksimal 10 baris pertama. Kolom password tidak ditampilkan.</p>
+                <p class="csv-import-footnote">Maksimal 10 baris pratinjau. Password disembunyikan.</p>
 
                 @if ($preview['bisa_diimpor'] && !empty($preview['token']))
                     <form method="POST" action="{{ route('import.csv.store') }}" class="csv-import-confirm-form">
                         @csrf
                         <input type="hidden" name="token" value="{{ $preview['token'] }}">
-                        <p>Semua baris lolos pemeriksaan. Konfirmasi untuk menyimpan data ke tabel yang sesuai.</p>
-                        <button type="submit" class="form-modal-submit">Impor {{ number_format($preview['jumlah_siapan'], 0, ',', '.') }} Baris</button>
+                        <p>Semua baris valid.</p>
+                        <button type="submit" class="form-modal-submit">Impor {{ number_format($preview['jumlah_siapan'], 0, ',', '.') }}</button>
                     </form>
                 @else
                     <div class="csv-import-message is-error">

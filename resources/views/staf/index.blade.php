@@ -6,8 +6,7 @@
     <section class="customer-page">
         <div class="customer-heading">
             <div>
-                <h1>Data Karyawan / Staf</h1>
-                <p>Daftar akun pengguna PaketIN yang tersimpan pada sumber data yang sama.</p>
+                <h1>Data Karyawan</h1>
             </div>
             @if (request()->user()->role === 'admin')
                 <a href="{{ route('import.csv.index') }}" class="customer-add">Import CSV</a>
