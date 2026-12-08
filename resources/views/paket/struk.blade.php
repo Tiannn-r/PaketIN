@@ -1,132 +1,204 @@
-@extends('layout.app')
+@extends('layouts.admin')
+
 @section('judul', 'Detail Paket')
+@section('title', 'Detail Paket')
+@section('subtitle', 'Resi: ' . $paket->no_resi)
+
+@section('actions')
+    @if (request()->user()->role === 'admin')
+        @if ($paket->status === 'Diterima')
+            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="transitModal">Ke Transit</button>
+        @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
+            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="tugaskanModal">Tugaskan</button>
+        @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
+            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="returModal">Set Retur</button>
+        @endif
+    @endif
+@endsection
+
 @section('isi')
+    @php
+        $detailBadge = match ($paket->status) {
+            'Terkirim' => 'bg-[#E6F4EA] text-[#135D33]',
+            'Dikirim' => 'bg-[#E8F0FE] text-[#1B4B98]',
+            'Diterima', 'Transit' => 'bg-[#FEF3C7] text-[#92400E]',
+            'Gagal Kirim', 'Retur' => 'bg-[#FEE2E2] text-[#991B1B]',
+            default => 'bg-slate-100 text-[#1E293B]',
+        };
+    @endphp
 
-    <section class="customer-page package-detail-page">
-        {{-- HEADER --}}
-        <div class="customer-heading">
-            <div>
-                <h1>Detail Paket</h1>
-                <p>Nomor Resi: <strong>{{ $paket->no_resi }}</strong></p>
-            </div>
-            @if (request()->user()->role === 'admin')
-                @if ($paket->status === 'Diterima')
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="transitModal">Ke Transit</button>
-                @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="tugaskanModal">Tugaskan</button>
-                @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
-                    <button type="button" class="package-action-button is-primary" data-open-package-modal="returModal">Set Retur</button>
-                @endif
-            @endif
-        </div>
-
+    <div class="space-y-5">
         {{-- INFORMASI PENGIRIMAN --}}
-        @php
-            $detailBadge = match ($paket->status) {
-                'Terkirim' => 'badge-status--delivered',
-                'Transit', 'Dikirim' => 'badge-status--transit',
-                'Diterima' => 'badge-status--pending',
-                'Gagal Kirim', 'Retur' => 'badge-status--issue',
-                default => '',
-            };
-        @endphp
-        <section class="package-detail-card">
-            <div class="package-detail-heading">
-                <h2>Informasi Pengiriman</h2>
-                <span class="package-status {{ $detailBadge }}">{{ $paket->status }}</span>
-                @if ($paket->perlu_verifikasi)<span class="badge-verifikasi">Perlu verifikasi</span>@endif
+        <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#DFE4EA]">
+                <h2 class="text-sm font-bold text-[#0F2942]">Informasi Pengiriman</h2>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $detailBadge }}">{{ $paket->status }}</span>
+                    @if ($paket->perlu_verifikasi)
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E]">Perlu verifikasi</span>
+                    @endif
+                </div>
             </div>
-            <div class="package-detail-grid">
-                <div class="package-detail-item"><span>Nomor Resi</span><strong>{{ $paket->no_resi }}</strong></div>
-                <div class="package-detail-item"><span>Pengirim</span><strong>{{ $paket->pelanggan->nama }}</strong></div>
-                <div class="package-detail-item"><span>Penerima</span><strong>{{ $paket->nama_penerima }}</strong></div>
-                <div class="package-detail-item"><span>Telepon Penerima</span><strong>{{ $paket->telepon_penerima }}</strong></div>
-                <div class="package-detail-item"><span>Alamat Penerima</span><strong>{{ $paket->alamat_penerima }}</strong></div>
-                <div class="package-detail-item"><span>Kota Tujuan</span><strong>{{ $paket->kota_tujuan }}</strong></div>
-                <div class="package-detail-item"><span>Zona</span><strong>{{ $paket->zona ?? '-' }} @if ($paket->status_zona)(Manual)@endif</strong></div>
-                <div class="package-detail-item"><span>Layanan</span><strong>{{ $paket->layanan }}</strong></div>
-                <div class="package-detail-item"><span>Berat Asli</span><strong>{{ $paket->berat_asli !== null ? $paket->berat_asli . ' kg' : '-' }}</strong></div>
-                <div class="package-detail-item"><span>Berat Dibulatkan</span><strong>{{ $paket->berat_bulat !== null ? $paket->berat_bulat . ' kg' : '-' }}</strong></div>
-                <div class="package-detail-item"><span>Kurir</span><strong>{{ $paket->kurir ? $paket->kurir->kode . ' - ' . $paket->kurir->nama : '-' }}</strong></div>
-                <div class="package-detail-item"><span>Jumlah Gagal Kirim</span><strong>{{ $paket->jumlah_gagal }}</strong></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-sm">
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Nomor Resi</span>
+                    <strong class="block mt-0.5 font-mono text-[#0F2942]">{{ $paket->no_resi }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Pengirim</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->pelanggan->nama }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Penerima</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->nama_penerima }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Telepon Penerima</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->telepon_penerima }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Alamat Penerima</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->alamat_penerima }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Kota Tujuan</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->kota_tujuan }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Zona</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->zona ?? '-' }} @if ($paket->status_zona)(Manual)@endif</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Layanan</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->layanan }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Berat Asli</span>
+                    <strong class="block mt-0.5 tabular-nums text-[#1E293B]">{{ $paket->berat_asli !== null ? $paket->berat_asli . ' kg' : '-' }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Berat Dibulatkan</span>
+                    <strong class="block mt-0.5 tabular-nums text-[#1E293B]">{{ $paket->berat_bulat !== null ? $paket->berat_bulat . ' kg' : '-' }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Kurir</span>
+                    <strong class="block mt-0.5 text-[#1E293B]">{{ $paket->kurir ? $paket->kurir->kode . ' - ' . $paket->kurir->nama : '-' }}</strong>
+                </div>
+                <div class="pb-3 border-b border-[#DFE4EA]/60">
+                    <span class="block text-xs text-[#52606D]">Jumlah Gagal Kirim</span>
+                    <strong class="block mt-0.5 tabular-nums text-[#1E293B]">{{ $paket->jumlah_gagal }}</strong>
+                </div>
             </div>
         </section>
 
         {{-- RINCIAN BIAYA --}}
-        <section class="package-detail-card package-cost-card">
-            <div class="package-detail-heading"><h2>Rincian Biaya</h2></div>
-            <div class="package-detail-grid">
-                <div class="package-detail-item"><span>Ongkir</span><strong>{{ $paket->ongkir !== null ? 'Rp' . number_format($paket->ongkir, 0, ',', '.') : 'Belum dihitung' }}</strong></div>
+        <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
+            <div class="pb-3.5 mb-4 border-b border-[#DFE4EA]">
+                <h2 class="text-sm font-bold text-[#0F2942]">Rincian Biaya</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <span class="block text-xs text-[#52606D]">Ongkir</span>
+                    <strong class="block mt-1 tabular-nums text-[#1E293B]">{{ $paket->ongkir !== null ? 'Rp' . number_format($paket->ongkir, 0, ',', '.') : 'Belum dihitung' }}</strong>
+                </div>
                 @if ($paket->status_pembayaran)
-                    <div class="package-detail-item"><span>Biaya COD</span><strong>Rp{{ number_format($paket->biaya_cod, 0, ',', '.') }}</strong></div>
+                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                        <span class="block text-xs text-[#52606D]">Biaya COD</span>
+                        <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->biaya_cod, 0, ',', '.') }}</strong>
+                    </div>
                 @endif
-                <div class="package-detail-item package-detail-total"><span>Dibayar Pengirim di Loket</span><strong>Rp{{ number_format(($paket->ongkir ?? 0) + $paket->biaya_cod, 0, ',', '.') }}</strong></div>
+                <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#0F2942]/20">
+                    <span class="block text-xs text-[#52606D]">Dibayar Pengirim di Loket</span>
+                    <strong class="block mt-1 tabular-nums text-[#0F2942]">Rp{{ number_format(($paket->ongkir ?? 0) + $paket->biaya_cod, 0, ',', '.') }}</strong>
+                </div>
                 @if ($paket->status_pembayaran)
-                    <div class="package-detail-item"><span>Nilai COD dari Penerima</span><strong>Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong></div>
+                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                        <span class="block text-xs text-[#52606D]">Nilai COD dari Penerima</span>
+                        <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
+                    </div>
                 @endif
             </div>
         </section>
 
         {{-- SETORAN COD --}}
         @if ($paket->status_pembayaran)
-            <section class="package-detail-card package-cod-card">
-                <div class="package-detail-heading">
-                    <h2>Setoran COD</h2>
-                    <span class="package-status {{ $paket->setoran ? 'badge-status--delivered' : 'badge-status--pending' }}">{{ $paket->setoran ? 'Sudah Disetor' : 'Belum Disetor' }}</span>
+            <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#DFE4EA]">
+                    <h2 class="text-sm font-bold text-[#0F2942]">Setoran COD</h2>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $paket->setoran ? 'bg-[#E6F4EA] text-[#135D33]' : 'bg-[#FEF3C7] text-[#92400E]' }}">
+                        {{ $paket->setoran ? 'Sudah Disetor' : 'Belum Disetor' }}
+                    </span>
                 </div>
                 @if ($paket->setoran)
-                    <div class="package-detail-grid">
-                        <div class="package-detail-item"><span>Jumlah Setoran</span><strong>Rp{{ number_format($paket->setoran->jumlah, 0, ',', '.') }}</strong></div>
-                        <div class="package-detail-item"><span>Waktu Setoran</span><strong>{{ $paket->setoran->disetor_pada->format('d-m-Y H:i') }}</strong></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                            <span class="block text-xs text-[#52606D]">Jumlah Setoran</span>
+                            <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->setoran->jumlah, 0, ',', '.') }}</strong>
+                        </div>
+                        <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                            <span class="block text-xs text-[#52606D]">Waktu Setoran</span>
+                            <strong class="block mt-1 text-[#1E293B]">{{ $paket->setoran->disetor_pada->format('d-m-Y H:i') }}</strong>
+                        </div>
                     </div>
                 @else
-                    <div class="package-detail-grid">
-                        <div class="package-detail-item"><span>Jumlah yang Harus Disetor</span><strong>Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong></div>
+                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] text-sm">
+                        <span class="block text-xs text-[#52606D]">Jumlah yang Harus Disetor</span>
+                        <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
                     </div>
                     @if (request()->user()->role === 'admin')
                         @if ($paket->status === 'Terkirim')
-                            <div class="package-detail-actions">
-                                <button type="button" class="package-action-button is-primary" data-open-package-modal="setoranModal">Catat Setoran</button>
+                            <div class="mt-4">
+                                <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="setoranModal">Catat Setoran</button>
                             </div>
                         @else
-                            <p class="package-detail-note">Setoran dicatat setelah status Terkirim.</p>
+                            <p class="mt-3 text-xs text-[#52606D]">Setoran dicatat setelah status Terkirim.</p>
                         @endif
                     @else
-                        <p class="package-detail-note">Pencatatan setoran dilakukan oleh Admin.</p>
+                        <p class="mt-3 text-xs text-[#52606D]">Pencatatan setoran dilakukan oleh Admin.</p>
                     @endif
                 @endif
             </section>
         @endif
 
         {{-- RIWAYAT STATUS --}}
-        <section class="package-detail-card package-history-card">
-            <div class="package-detail-heading"><h2>Riwayat Status</h2></div>
+        <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#DFE4EA]">
+                <h2 class="text-sm font-bold text-[#0F2942]">Riwayat Status</h2>
+            </div>
             <div data-pagination data-page-size="10">
-                <div class="customer-table-wrap">
-                    <table class="customer-table package-history-table">
-                        <thead>
-                            <tr><th>Waktu</th><th>Dari</th><th>Ke</th><th>Pelaku</th><th>Catatan</th></tr>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[640px] text-left border-collapse">
+                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                            <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
+                                <th class="px-4 py-3">Waktu</th>
+                                <th class="px-4 py-3">Dari</th>
+                                <th class="px-4 py-3">Ke</th>
+                                <th class="px-4 py-3">Pelaku</th>
+                                <th class="px-4 py-3">Catatan</th>
+                            </tr>
                         </thead>
-                        <tbody data-page-items>
+                        <tbody data-page-items class="divide-y divide-[#DFE4EA] text-sm">
                             @forelse ($paket->daftarRiwayat as $riwayat)
                                 @php
                                     $riwayatBadge = match ($riwayat->status_ke) {
-                                        'Terkirim' => 'badge-status--delivered',
-                                        'Transit', 'Dikirim' => 'badge-status--transit',
-                                        'Diterima' => 'badge-status--pending',
-                                        'Gagal Kirim', 'Retur' => 'badge-status--issue',
-                                        default => '',
+                                        'Terkirim' => 'bg-[#E6F4EA] text-[#135D33]',
+                                        'Dikirim' => 'bg-[#E8F0FE] text-[#1B4B98]',
+                                        'Diterima', 'Transit' => 'bg-[#FEF3C7] text-[#92400E]',
+                                        'Gagal Kirim', 'Retur' => 'bg-[#FEE2E2] text-[#991B1B]',
+                                        default => 'bg-slate-100 text-[#1E293B]',
                                     };
                                 @endphp
-                                <tr data-page-item>
-                                    <td>{{ $riwayat->dibuat_pada?->format('d-m-Y H:i') ?? '-' }}</td>
-                                    <td>{{ $riwayat->status_dari ?? '-' }}</td>
-                                    <td><span class="package-status {{ $riwayatBadge }}">{{ $riwayat->status_ke }}</span></td>
-                                    <td>{{ $riwayat->tipe_pelaku }}: {{ $riwayat->nama_pelaku }}</td>
-                                    <td>{{ $riwayat->catatan ?? '-' }}</td>
+                                <tr data-page-item class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-4 py-3 text-xs text-[#52606D] whitespace-nowrap">{{ $riwayat->dibuat_pada?->format('d-m-Y H:i') ?? '-' }}</td>
+                                    <td class="px-4 py-3 text-[#52606D]">{{ $riwayat->status_dari ?? '-' }}</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $riwayatBadge }}">{{ $riwayat->status_ke }}</span>
+                                    </td>
+                                    <td class="px-4 py-3 text-[#1E293B]">{{ $riwayat->tipe_pelaku }}: {{ $riwayat->nama_pelaku }}</td>
+                                    <td class="px-4 py-3 text-[#52606D]">{{ $riwayat->catatan ?? '-' }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5" class="customer-empty">Belum ada riwayat status.</td></tr>
+                                <tr><td colspan="5" class="px-4 py-8 text-center text-sm text-[#52606D]">Belum ada riwayat status.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -136,119 +208,122 @@
         </section>
 
         {{-- TOMBOL BAGIAN BAWAH --}}
-        <div class="package-footer-links">
-            <a href="{{ route('paket.index') }}" class="package-action-button">Kembali</a>
+        <div class="flex justify-end">
+            <a href="{{ route('paket.index') }}" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F7F8FA] text-sm font-semibold transition-colors">Kembali</a>
         </div>
-    </section>
+    </div>
 
     @if (request()->user()->role === 'admin')
-    {{-- MODAL SETORAN COD --}}
-    @if ($paket->status_pembayaran && !$paket->setoran && $paket->status === 'Terkirim')
-        <div class="form-modal-backdrop" id="setoranModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
-            <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="setoranModalTitle">
-                <div class="form-modal-header">
-                    <div><h2 id="setoranModalTitle">Catat Setoran COD</h2></div>
-                </div>
-                <form method="POST" action="{{ route('paket.setoran', $paket) }}">
-                    @csrf
-                    <p class="package-modal-note">Jumlah setoran: <strong>Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong></p>
-                    <div class="form-modal-actions">
-                        <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Simpan</button>
+        {{-- MODAL SETORAN COD --}}
+        @if ($paket->status_pembayaran && !$paket->setoran && $paket->status === 'Terkirim')
+            <div class="form-modal-backdrop" id="setoranModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
+                <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="setoranModalTitle">
+                    <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
+                        <h2 id="setoranModalTitle" class="text-lg font-bold text-[#0F2942]">Catat Setoran COD</h2>
                     </div>
-                </form>
-            </section>
-        </div>
-    @endif
+                    <form method="POST" action="{{ route('paket.setoran', $paket) }}" class="space-y-4">
+                        @csrf
+                        <p class="p-3 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] text-sm text-[#1E293B]">
+                            Jumlah setoran: <strong class="tabular-nums">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
+                        </p>
+                        <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Simpan</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        @endif
 
-    {{-- MODAL PROSES TRANSIT --}}
-    @if ($paket->status === 'Diterima')
-        <div class="form-modal-backdrop" id="transitModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
-            <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="transitModalTitle">
-                <div class="form-modal-header">
-                    <div><h2 id="transitModalTitle">Ke Transit</h2></div>
-                </div>
-                <form method="POST" action="{{ route('paket.transit', $paket) }}">
-                    @csrf
-                    @error('paket')
-                        <p class="package-form-error">{{ $message }}</p>
-                    @enderror
-                    <div class="form-modal-field">
-                        <label for="catatanTransit">Catatan (opsional)</label>
-                        <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}">
+        {{-- MODAL PROSES TRANSIT --}}
+        @if ($paket->status === 'Diterima')
+            <div class="form-modal-backdrop" id="transitModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
+                <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="transitModalTitle">
+                    <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
+                        <h2 id="transitModalTitle" class="text-lg font-bold text-[#0F2942]">Ke Transit</h2>
                     </div>
-                    <div class="form-modal-actions">
-                        <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Proses</button>
-                    </div>
-                </form>
-            </section>
-        </div>
-    @endif
-
-    {{-- MODAL PENUGASAN KURIR --}}
-    @if ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
-        <div class="form-modal-backdrop" id="tugaskanModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
-            <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="tugaskanModalTitle">
-                <div class="form-modal-header">
-                    <div><h2 id="tugaskanModalTitle">Tugaskan Kurir</h2></div>
-                </div>
-                <form method="POST" action="{{ route('paket.tugaskan', $paket) }}">
-                    @csrf
-                    @error('paket')
-                        <p class="package-form-error">{{ $message }}</p>
-                    @enderror
-                    <div class="form-modal-field">
-                        <label for="idKurir">Pilih Kurir</label>
-                        <select name="id_kurir" id="idKurir" required>
-                            <option value="">Pilih kurir</option>
-                            @foreach ($daftarKurirAktif as $kurir)
-                                <option value="{{ $kurir->id }}" @selected(old('id_kurir') == $kurir->id)>{{ $kurir->kode }} - {{ $kurir->nama }} ({{ $kurir->jumlah_paket_dikirim }} paket Dikirim)</option>
-                            @endforeach
-                        </select>
-                        @error('id_kurir')
-                            <small class="field-error">{{ $message }}</small>
+                    <form method="POST" action="{{ route('paket.transit', $paket) }}" class="space-y-4">
+                        @csrf
+                        @error('paket')
+                            <p class="p-3 rounded-md bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs">{{ $message }}</p>
                         @enderror
-                    </div>
-                    <div class="form-modal-field package-modal-spaced-field">
-                        <label for="catatanTugaskan">Catatan (opsional)</label>
-                        <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}">
-                        @error('catatan')
-                            <small class="field-error">{{ $message }}</small>
-                        @enderror
-                    </div>
-                    <div class="form-modal-actions">
-                        <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Tugaskan</button>
-                    </div>
-                </form>
-            </section>
-        </div>
-    @endif
+                        <div>
+                            <label for="catatanTransit" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
+                            <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                        </div>
+                        <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Proses</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        @endif
 
-    {{-- MODAL RETUR --}}
-    @if ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
-        <div class="form-modal-backdrop" id="returModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
-            <section class="form-modal-card" role="dialog" aria-modal="true" aria-labelledby="returModalTitle">
-                <div class="form-modal-header">
-                    <div><h2 id="returModalTitle">Set Retur</h2><p>Gagal kirim 2 kali.</p></div>
-                </div>
-                <form method="POST" action="{{ route('paket.retur', $paket) }}">
-                    @csrf
-                    @error('paket')
-                        <p class="package-form-error">{{ $message }}</p>
-                    @enderror
-                    <div class="form-modal-field">
-                        <label for="catatanRetur">Catatan (opsional)</label>
-                        <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}">
+        {{-- MODAL PENUGASAN KURIR --}}
+        @if ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
+            <div class="form-modal-backdrop" id="tugaskanModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
+                <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="tugaskanModalTitle">
+                    <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
+                        <h2 id="tugaskanModalTitle" class="text-lg font-bold text-[#0F2942]">Tugaskan Kurir</h2>
                     </div>
-                    <div class="form-modal-actions">
-                        <button type="button" class="form-modal-cancel" data-close-package-modal>Batal</button>
-                        <button type="submit" class="form-modal-submit">Set Retur</button>
+                    <form method="POST" action="{{ route('paket.tugaskan', $paket) }}" class="space-y-4">
+                        @csrf
+                        @error('paket')
+                            <p class="p-3 rounded-md bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs">{{ $message }}</p>
+                        @enderror
+                        <div>
+                            <label for="idKurir" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Pilih Kurir</label>
+                            <select name="id_kurir" id="idKurir" required class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                                <option value="">Pilih kurir</option>
+                                @foreach ($daftarKurirAktif as $kurir)
+                                    <option value="{{ $kurir->id }}" @selected(old('id_kurir') == $kurir->id)>{{ $kurir->kode }} - {{ $kurir->nama }} ({{ $kurir->jumlah_paket_dikirim }} paket Dikirim)</option>
+                                @endforeach
+                            </select>
+                            @error('id_kurir')
+                                <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
+                            @enderror
+                        </div>
+                        <div>
+                            <label for="catatanTugaskan" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
+                            <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            @error('catatan')
+                                <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
+                            @enderror
+                        </div>
+                        <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Tugaskan</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        @endif
+
+        {{-- MODAL RETUR --}}
+        @if ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
+            <div class="form-modal-backdrop" id="returModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
+                <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="returModalTitle">
+                    <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
+                        <h2 id="returModalTitle" class="text-lg font-bold text-[#0F2942]">Set Retur</h2>
+                        <p class="text-xs text-[#52606D] mt-0.5">Gagal kirim 2 kali.</p>
                     </div>
-                </form>
-            </section>
-        </div>
+                    <form method="POST" action="{{ route('paket.retur', $paket) }}" class="space-y-4">
+                        @csrf
+                        @error('paket')
+                            <p class="p-3 rounded-md bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs">{{ $message }}</p>
+                        @enderror
+                        <div>
+                            <label for="catatanRetur" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
+                            <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                        </div>
+                        <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Set Retur</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        @endif
     @endif
-    @endif
-    @endsection
+@endsection
