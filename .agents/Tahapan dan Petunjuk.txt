@@ -1,0 +1,435 @@
+PaketIN UI/UX Improvements with Antigravity IDE
+
+This package is divided into three parts: permanent rules (automatically
+read by Antigravity), one-time setup, and 9 step-by-step prompts that
+you paste into the agent panel one at a time.
+
+The reason: rules that apply continuously (do not change business logic,
+do not commit independently, design guidelines) are better stored as
+rules in the repository, so you do not need to paste them repeatedly or
+fill up the conversation context. Step prompts only need to contain the
+task itself.
+
+================================================================ A.
+SETUP (ONE TIME ONLY)
+================================================================
+
+1.  ADD THE RULES TO THE REPOSITORY
+
+Extract paketin-antigravity-kit.zip into the PaketIN repository root
+(the folder containing artisan and composer.json). The result should
+look like this:
+
+PaketIN/ └── .agents/ └── rules/ ├── paketin-aturan-kerja.md (always
+active) └── paketin-desain-ui.md (active when editing .blade.php, .css,
+.js files)
+
+Antigravity loads .agents/rules/*.md from the workspace folder. Each
+file in this folder must begin with a — block containing a trigger key;
+both files already have this. Do not place subfolders inside
+.agents/rules/ (only .md files directly inside it are read).
+
+2.  COPY THE PROJECT’S LARAVEL SKILLS TO THE LOCATION ANTIGRAVITY READS
+
+Your repository already has skills in .claude/skills/
+(laravel-best-practices, tailwindcss-development,
+testing-best-practices, and others). Antigravity documentation only
+mentions .agents/skills/ (and .agent/skills/ in the older version), so
+copy them (do not move them) so they remain available to other tools.
+
+PowerShell (Windows):
+
+New-Item -ItemType Directory -Force .agents| Out-Null Copy-Item -Recurse
+-Force .claude* .agents
+
+Git Bash / macOS / Linux:
+
+mkdir -p .agents/skills && cp -r .claude/skills/* .agents/skills/
+
+3.  CHECK THAT EVERYTHING IS BEING LOADED
+
+In the agent panel, click the … menu at the top → Customizations. Open
+the Rules and Skills tabs. Make sure both paketin-… rules and the
+Laravel skills appear. If a rule does not appear, check two things: the
+— block is on the first line of the file, and the trigger value
+(lowercase with underscores, e.g. always_on).
+
+CLAUDE.md is not loaded automatically by Antigravity (only AGENTS.md and
+GEMINI.md are loaded automatically). That is why the work rule instructs
+the agent to read it at the beginning of every conversation.
+
+4.  CONFIGURE ANTIGRAVITY SO YOU REMAIN IN CONTROL
+
+Menu names may vary slightly between versions, but follow these
+principles:
+
+-   Review artifact / Artifact Review: Do not use Always Proceed. With a
+    setting that requires review, the agent stops at the Implementation
+    Plan and waits for you to click Proceed. You can also comment on the
+    plan before approving it.
+-   Terminal execution: Choose a mode that asks for approval before
+    running commands, rather than fully automatic mode.
+-   If your IDE provides Planning / Fast options, use Planning for steps
+    1–8. Fast is sufficient for small fixes.
+-   Browser: To let the agent inspect the result itself, allow localhost
+    / 127.0.0.1 in the browser allowlist if requested.
+
+5.  PREPARE THE LOCAL APPLICATION
+
+Use two terminals:
+
+php artisan serve
+
+npm run dev
+
+Make sure the local database is running and already contains test data
+(php artisan migrate –seed, if not). The agent will use the account from
+the seeder to log in; do not paste passwords or .env contents into the
+chat.
+
+================================================================ B. HOW
+TO USE EACH STEP
+================================================================
+
+1.  Open a new conversation in the agent panel for each step (keep the
+    context lightweight; the rules will be reloaded automatically).
+2.  Paste the step prompt. The agent will read CLAUDE.md and the design
+    guide, then create an Implementation Plan.
+3.  Read the plan. Comment if necessary (reduce the scope, change the
+    approach), then click Proceed.
+4.  When finished, open the Walkthrough and Screenshots artifacts.
+    Inspect the result yourself in the browser, then use Review changes
+    to review the diff for each file.
+5.  Commit through the Source Control panel, using the commit message
+    suggested by the agent. The agent must not commit on its own; it
+    will remind you.
+6.  Reply “continue” or start a new conversation for the next step.
+
+================================================================ C.
+PROMPTS FOR EACH STEP
+================================================================
+
+Paste the contents of each code block below, one per conversation.
+
+STEP 1: DESIGN FOUNDATIONS
+
+Work on STEP 1 of the PaketIN UI improvements: design foundations.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Tasks: 1. Define design tokens in @theme in resources/css/app.css
+(colors, radius, font) according to the design guide. Load one font
+family locally (not from Google Fonts). Remove unused Manrope and
+Instrument Sans references (there are currently three font names:
+Manrope in public/css/app.css, which is never loaded; Plus Jakarta Sans
+in the admin layout; and Instrument Sans in public/build). 2. Create
+Blade components in resources/views/components/: button (primary,
+secondary, danger, ghost; sm/md sizes), field (label, helper text,
+error, required indicator, inputmode/autocomplete attributes), status
+badge (one source of truth for all package statuses, with text rather
+than color alone), card, page-header, stat-card, empty-state, modal
+(focus trapped inside, closes with Esc, correct ARIA), toast, and
+confirm-dialog (replacement for the browser’s built-in confirm()). 3.
+Fix primary button contrast. Currently, white text on #C88A2E has a
+contrast ratio of only 2.95:1. Choose option A or B from the design
+guide, calculate its ratio, and record the result in the Walkthrough. 4.
+Ensure all interactive elements have a visible focus indicator. Check
+the five instances of “outline: none” in public/css/app.css and provide
+replacements.
+
+Done when: the components are used on at least one example page, the
+button contrast ratio is recorded as >= 4.5:1, and npm run build and php
+artisan test pass. Suggested commit message: feat(ui): design tokens,
+local font, and base components
+
+Follow the end-of-step protocol in the work rules (Walkthrough, commit
+reminder, stop).
+
+STEP 2: UNIFY LAYOUTS AND CLEAN UP ASSETS
+
+Work on STEP 2 of the PaketIN UI improvements: unify layouts and clean
+up assets.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Audit findings (verify again before making changes): -
+resources/views/layouts/admin.blade.php (sidebar, Tailwind via Vite) is
+used by most pages. resources/views/layout/app.blade.php (top navigation
+with 9 links, using public/css/app.css) is still used by paket/form,
+pelanggan/form, and kurir/form. On mobile, the top navigation breaks
+into 3 rows without a hamburger menu. - auth/login and resi/index are
+standalone and use public/css/app.css. - public/css/app.css
+(approximately 2,400 lines) and public/js/app.js (approximately 600
+lines: pagination, modal, COD toggle) coexist with Tailwind.
+resources/js/app.js is almost empty. - There are two versions of the
+package form: a modal in paket/index and a paket/form page. The package
+modal uses data-form-url=“{{ route(‘paket.create’) }}”, so DO NOT remove
+the paket.create route until the modal no longer depends on it. The
+courier and customer modals are also located on their respective index
+pages.
+
+Tasks: 1. Move paket/form, pelanggan/form, and kurir/form to
+layouts.admin. Choose one form pattern per entity (recommended: use
+modals for packages, customers, and couriers) and remove unused form
+pages, including their routes, only after confirming through a search
+that nothing depends on them. 2. Create layouts/guest.blade.php for
+login and Track Shipment, using the same design tokens and components.
+3. Move JavaScript logic from public/js/app.js to resources/js/
+(separate modules: modal, COD toggle, etc.), loaded through Vite. Test
+ALL modals: add package, CSV import, edit courier, edit customer, and
+the modal on the package detail page. 4. Delete layout/app.blade.php,
+public/css/app.css, and public/js/app.js only if they are no longer
+referenced. 5. Move “Change Password” and “Logout” to the user menu (at
+the bottom of the sidebar or in the header dropdown). Leave only
+work-related menus in the “System & Access” group. 6. Standardize the
+labels for back and cancel buttons.
+
+Done when: no views use @extends(‘layout.app’) anymore, there is only
+one CSS system, and all pages are consistent at 375/768/1440px.
+Suggested commit message: refactor(ui): unify layouts under
+layouts.admin and remove legacy assets
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 3: A DYNAMIC DASHBOARD
+
+Work on STEP 3 of the PaketIN UI improvements: a dynamic dashboard.
+Backend changes ARE ALLOWED in this step.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Audit findings (verify again): - In routes/web.php, /admin/dashboard and
+/manager/dashboard are only fn () => view(…) with no data, so KPI cards
+(Total Packages, In Delivery, Customers, Active Couriers) always display
+“—”. - ImportCsvController::preview returns view(‘admin.dashboard’, …),
+so this view must also receive KPI data after the fix (use a view
+composer or shared service). - Dashboard menu cards merely duplicate the
+sidebar, leaving the lower half of the page empty.
+
+Tasks: 1. Create DashboardController and update both dashboard routes to
+use it. Calculate total packages, packages in delivery, number of
+customers, and active couriers. Determine the definition of “in
+delivery” from PaketStateMachine and document the definition in the
+Walkthrough. Use aggregated queries (avoid N+1). 2. Admin:
+time-appropriate greeting; “Needs attention” cards (packages in Diterima
+status that have not been moved to Transit, Gagal Kirim packages, COD
+not yet deposited); status flow (Diterima, Transit, Dikirim, Terkirim)
+with clickable counts linking to the filtered package list; and the 5
+most recent packages. 3. Manager: the same read-only summary, plus a
+simple chart of packages from the last 7 days (SVG or CSS, no chart
+library) and a link to Reports. 4. Remove menu cards that merely
+duplicate the sidebar. 5. Ensure ImportCsvController::preview still
+displays the dashboard with complete data. 6. Add feature tests for
+dashboard numbers and role-based access.
+
+Done when: no “—” is displayed when data exists; there is a
+user-friendly empty state when the count is zero; tests pass. Suggested
+commit message: feat(dashboard): real data, needs-attention list, and
+status flow
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 4: EASY-TO-SEARCH LISTS
+
+Work on STEP 4 of the PaketIN UI improvements: easy-to-search lists.
+Backend changes ARE ALLOWED in this step.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Audit findings (verify again): - PaketController@index uses
+Paket::with(‘pelanggan’)->orderByDesc(‘id’)->limit(100)->get(), with
+pagination performed in the browser through the data-pagination
+attribute (10 per page), without search or filters. - The package table
+has 8 columns with min-w-[860px] (horizontal scrolling on mobile); only
+the tracking number is clickable; the “Verification” badge is
+unexplained. Customer and courier lists use ->get() without limits.
+
+Tasks: 1. Package list: search box (tracking number, recipient name,
+city); status filters as chips with counts; date column; server-side
+pagination (paginate() with withQueryString()); remove limit(100) and
+browser-side JS pagination. 2. Make the entire row clickable to open the
+detail page. Explain the “Verification” badge (tooltip or helper text).
+3. Below the md breakpoint, display rows as compact cards (no horizontal
+scrolling). 4. Apply the same pattern (search + server-side pagination)
+to Customer and Courier lists. 5. Add friendly empty states and “no
+results” states with a reset-filter button. 6. Keep the manager role
+read-only. 7. Add tests for search and filters.
+
+Done when: a package can be found by tracking number or name in under 5
+seconds, and there is no horizontal scrolling at 375px. Suggested commit
+message: feat(paket): search, status filters, and server-side pagination
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 5: HELPFUL FORMS
+
+Work on STEP 5 of the PaketIN UI improvements: helpful forms. Backend
+changes are ALLOWED only for the estimation endpoint.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Also read
+app/Services/TarifKalkulator.php, app/Services/Wilayah.php, and
+PaketService. Start with an Implementation Plan and wait for my
+approval.
+
+Audit findings (verify again): - Recipient address uses a single-line
+input; destination city is free text; five phone fields use the text
+input type without inputmode=“tel”; shipping cost and zone are only
+known after submission; the package modal only displays
+$errors->first().
+
+Tasks: 1. Group the package form into Sender, Recipient, and Package &
+Service sections. 2. Use a textarea (3 rows) for addresses. All phone
+fields must use inputmode=“tel” and autocomplete=“tel”. Mark required
+fields. Use suggestions from the Wilayah service for the destination
+city if possible; otherwise, keep it as free text. 3. Display Service
+Options as radio cards (Regular / Express) with short descriptions. DO
+NOT invent delivery estimates; use neutral wording or ask me. 4. Show
+the estimated shipping cost and zone before saving: create a dedicated
+admin-only JSON endpoint that uses the existing TarifKalkulator and
+Wilayah services (without saving data), called with a debounce of
+approximately 400ms. The result must be identical to the calculation
+performed during store. If the regional service does not respond, show a
+friendly message and direct the user to manual zone selection. 5.
+Display ALL validation errors next to their respective fields (not just
+the first one), focus the first invalid field, and preserve entered
+values (old()). 6. The save button must show a processing state and
+prevent duplicate submissions. 7. Make the COD toggle a switch with a
+one-sentence explanation. 8. Apply the same field component pattern to
+customer and courier forms. 9. Add tests for the estimation endpoint.
+
+Done when: the admin can see the estimated cost before clicking Save,
+and all errors appear next to their respective fields. Suggested commit
+message: feat(paket): guided form with shipping estimates and
+field-level validation
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 6: PACKAGE DETAILS AND RISKY ACTIONS
+
+Work on STEP 6 of the PaketIN UI improvements: package details and risky
+actions.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Audit findings (verify again): - resources/views/paket/struk.blade.php
+already displays only one contextual action based on the status.
+PRESERVE this behavior. - Disabling a courier has no confirmation;
+“Reset Password” uses the browser’s built-in confirm(); “Set Return” has
+the same styling as an ordinary action (gold).
+
+Tasks: 1. Turn the status history into a vertical timeline (based on the
+shipping-route motif in the design guide). 2. Display the tracking
+number in a label-like style. 3. Preserve one contextual action based on
+the status and add a note: “Next step: …”. 4. Replace the browser’s
+built-in confirm() and add confirmation dialogs for “Disable Courier”,
+“Reset Password”, and “Set Return”, using the confirm-dialog component
+and wording that explains the consequences. Risky actions must use the
+danger style. 5. Display success notifications as toasts, not static
+banners.
+
+Done when: there are no browser-native confirm() calls left, and risky
+actions are clearly distinguished from ordinary actions. Suggested
+commit message: feat(ui): status timeline, risky-action confirmations,
+and toasts
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 7: LOGIN AND TRACK SHIPMENT
+
+Work on STEP 7 of the PaketIN UI improvements: login and Track Shipment.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+Audit findings (verify again): - The left login panel is a large, empty
+navy block; there is no show-password button; the “Sign In” button uses
+white text on gold (low contrast, which should have been fixed in Step
+1). - Track Shipment displays history in a 4-column table (Time, From,
+To, Notes). The recipient’s phone number is already masked: PRESERVE
+this.
+
+Tasks: 1. Login: friendly copy (see the microcopy table), show-password
+toggle, helpful error messages, and a custom SVG illustration in the
+left panel to replace the empty block. On mobile, simplify the
+illustration panel so the form is visible without scrolling. 2. Track
+Shipment: friendly hero section; result card with a prominent status and
+human-friendly sentence (e.g. “Your package is on its way”; document the
+text mapping for every status); replace the table with a timeline;
+display timestamps clearly; helpful not-found message; small “Staff
+Login” link in the footer. 3. Do not expose any additional data on the
+public page.
+
+Done when: ordinary customers can understand their package status
+without reading a table, and the page is comfortable to use at 375px.
+Suggested commit message: feat(ui): friendly login and shipment tracking
+with timeline
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 8: PAGES NOT YET REVIEWED
+
+Work on STEP 8 of the PaketIN UI improvements: pages not yet reviewed.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan and wait for my approval.
+
+First audit the following pages, report your findings, then apply the
+same components, tokens, language guidelines, and accessibility
+standards: manager/reports, manager/tariffs, view/view (tariffs for
+admin), import-csv, staff, auth/change-password.
+
+Additional note: CSV Import exists in two places (a modal on the admin
+dashboard and a separate import-csv page). Consolidate them if possible
+WITHOUT changing the import logic. Report first before making any risky
+changes.
+
+Suggested commit message: refactor(ui): apply consistent components and
+language to remaining pages
+
+Follow the end-of-step protocol in the work rules.
+
+STEP 9: FINAL QA AND ACCESSIBILITY
+
+Work on STEP 9 of the PaketIN UI improvements: final QA and
+accessibility. Do not add new features; only inspect and fix.
+
+First, read CLAUDE.md and .agents/rules/paketin-desain-ui.md. Start with
+an Implementation Plan (checklist) and wait for my approval.
+
+Check: 1. Contrast for all text color pairs is >= 4.5:1 (large text >=
+3:1). Calculate; do not guess. 2. All flows can be used with a keyboard
+only; focus is visible; modals trap focus and close with Esc. 3. Touch
+targets are >= 44x44px on mobile; icon buttons have aria-label; statuses
+are not distinguished by color alone. 4. Every page at 375/768/1440px,
+with empty data, large data sets, and long text. 5. npm run build, php
+artisan test, and the project’s formatter (e.g. Pint, if available) pass
+cleanly. 6. No CDN scripts, no console.error, and no unused asset files.
+
+Write the final summary in the Walkthrough: what changed, what was
+intentionally left unchanged, and suggested follow-up work. Suggested
+commit message: chore(ui): final QA, accessibility, and cleanup
+
+Follow the end-of-step protocol in the work rules.
+
+================================================================ D.
+TROUBLESHOOTING
+================================================================
+
+-   The agent does not follow the design guide: type in the prompt,
+    “read .agents/rules/paketin-desain-ui.md first”. A glob-based rule
+    is activated only when the agent touches matching files; explicitly
+    asking it to read the file ensures it is loaded from the beginning.
+-   The agent skips to another step or tries to commit: briefly correct
+    it: “work only on Step N and do not commit”. The work rules prohibit
+    both.
+-   The conversation becomes too long and the agent starts forgetting:
+    start a new conversation and paste the same step prompt; mention
+    which parts have already been completed.
+-   The browser cannot open the local page: check that php artisan serve
+    and npm run dev are still running, and that localhost / 127.0.0.1
+    are in the browser allowlist.
