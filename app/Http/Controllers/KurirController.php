@@ -2,33 +2,77 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Kurir;
 use App\Rules\TeleponValid;
 use App\Support\Telepon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class KurirController extends Controller
 {
-    public function index(){
-        $daftarKurir = Kurir::withCount([
-            'daftarPaket as jumlah_paket_dikirim' => fn ($query) => $query->where('status', 'Dikirim'),
-        ])->orderBy('kode')->get();
+    public function index(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        $statusFilter = (string) $request->query('status', '');
+        if (! in_array($statusFilter, ['aktif', 'nonaktif'], true)) {
+            $statusFilter = '';
+        }
 
-        return view('kurir.index', compact('daftarKurir'));
+        $terapkanPencarian = function (Builder $query) use ($q): void {
+            if ($q === '') {
+                return;
+            }
+
+            $query->where(function (Builder $sub) use ($q): void {
+                $sub->where('kode', 'like', "%{$q}%")
+                    ->orWhere('nama', 'like', "%{$q}%")
+                    ->orWhere('telepon', 'like', "%{$q}%");
+            });
+        };
+
+        $jumlahStatus = Kurir::query()
+            ->tap($terapkanPencarian)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $jumlahAktif = (int) ($jumlahStatus->get(1, 0) ?: $jumlahStatus->get('1', 0));
+        $jumlahNonaktif = (int) ($jumlahStatus->get(0, 0) ?: $jumlahStatus->get('0', 0));
+
+        $daftarKurir = Kurir::query()
+            ->withCount([
+                'daftarPaket as jumlah_paket_dikirim' => fn ($query) => $query->where('status', 'Dikirim'),
+            ])
+            ->tap($terapkanPencarian)
+            ->when($statusFilter === 'aktif', fn (Builder $query) => $query->where('status', true))
+            ->when($statusFilter === 'nonaktif', fn (Builder $query) => $query->where('status', false))
+            ->orderBy('kode')
+            ->paginate(10)
+            ->withQueryString();
+
+        $totalSemuaKurir = $q === '' && $statusFilter === ''
+            ? $daftarKurir->total()
+            : Kurir::query()->count();
+
+        return view('kurir.index', compact(
+            'daftarKurir',
+            'q',
+            'statusFilter',
+            'jumlahAktif',
+            'jumlahNonaktif',
+            'totalSemuaKurir',
+        ));
     }
 
-    public function create(){
-        return view('kurir.form', ['kurir' => new Kurir()]);
-    }
-
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $dataKurir = $this->periksaInput($request);
 
         $passwordSementara = Str::random(10);
 
-        $kurirBaru = kurir::create([
+        $kurirBaru = Kurir::create([
             'kode' => $this->buatKodeKurirBerikutnya(),
             'nama' => $dataKurir['nama'],
             'telepon' => $dataKurir['telepon'],
@@ -37,45 +81,48 @@ class KurirController extends Controller
             'status' => true,
         ]);
 
-        return redirect()-> route('kurir.index')->with('akun_baru', [
-            'kode' => $kurirBaru->kode,
-            'password' => $passwordSementara,
-        ]);
+        return redirect()
+            ->route('kurir.index')
+            ->with('sukses', "Kurir {$kurirBaru->kode} berhasil disimpan.")
+            ->with('akun_baru', [
+                'kode' => $kurirBaru->kode,
+                'password' => $passwordSementara,
+            ]);
     }
 
-    public function edit(Kurir $kurir){
-        return view('kurir.form', compact('kurir'));
-    }
-
-    public function update(Request $request, Kurir $kurir){
+    public function update(Request $request, Kurir $kurir)
+    {
         $dataKurir = $this->periksaInput($request);
 
         $kurir->update($dataKurir);
 
-        return redirect()-> route('kurir.index')->with('sukses', 'Data kurir berhasil di perbarui');
+        return redirect()->route('kurir.index')->with('sukses', 'Data kurir berhasil di perbarui');
     }
 
-    public function nonaktifkan(Kurir $kurir){
+    public function nonaktifkan(Kurir $kurir)
+    {
         $jumlahPaketDikirim = $kurir->daftarPaket()->where('status', 'Dikirim')->count();
 
-        if($jumlahPaketDikirim > 0){
+        if ($jumlahPaketDikirim > 0) {
             return back()->withErrors([
                 'kurir' => "Kurir {$kurir->kode} masih membawa {$jumlahPaketDikirim} paket berstatus Dikirim, jadi belum bisa untuk di nonaktifkan",
             ]);
         }
 
-        $kurir->update(['status' => false ]);
+        $kurir->update(['status' => false]);
 
         return back()->with('sukses', "Kurir {$kurir->kode} di nonaktifkan");
     }
 
-    public function aktifkan(Kurir $kurir){
+    public function aktifkan(Kurir $kurir)
+    {
         $kurir->update(['status' => true]);
 
         return back()->with('sukses', "Kurir {$kurir->kode} diaktifkan kembali");
     }
 
-    public function resetPassword(Kurir $kurir){
+    public function resetPassword(Kurir $kurir)
+    {
         $passwordSementara = Str::random(10);
 
         $kurir->update([
@@ -83,16 +130,20 @@ class KurirController extends Controller
             'gantipassword' => true,
         ]);
 
-        return redirect()->route('kurir.index')->with('akun_baru', [
-            'kode' => $kurir->kode,
-            'password' => $passwordSementara,
-        ]);
+        return redirect()
+            ->route('kurir.index')
+            ->with('sukses', "Password kurir {$kurir->kode} berhasil direset.")
+            ->with('akun_baru', [
+                'kode' => $kurir->kode,
+                'password' => $passwordSementara,
+            ]);
     }
 
-    private function periksaInput(Request $request): array{
+    private function periksaInput(Request $request): array
+    {
         $dataKurir = $request->validate([
             'nama' => 'required|string|max:100',
-            'telepon' => ['required', new  TeleponValid],
+            'telepon' => ['required', new TeleponValid],
         ]);
 
         $dataKurir['nama'] = mb_convert_case(trim($dataKurir['nama']), MB_CASE_TITLE);
@@ -101,10 +152,11 @@ class KurirController extends Controller
         return $dataKurir;
     }
 
-    private function buatKodeKurirBerikutnya(): string{
+    private function buatKodeKurirBerikutnya(): string
+    {
         $nomorTerbesar = Kurir::pluck('kode')
-        ->map(fn ($kode) => (int) substr($kode, 4))
-        ->max() ?? 0;
+            ->map(fn ($kode) => (int) substr($kode, 4))
+            ->max() ?? 0;
 
         return sprintf('KUR-%02d', $nomorTerbesar + 1);
     }
