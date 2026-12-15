@@ -8,7 +8,7 @@
     <div class="space-y-6">
         <section class="bg-white border border-[#DFE4EA] rounded-lg p-6">
             <div class="mb-5">
-                <h2 class="text-base font-bold text-[#0F2942]">Unggah Data</h2>
+                <h2 class="text-base font-bold text-[#0F2137]">Unggah Data</h2>
                 <p class="text-xs text-[#52606D] mt-1">
                     @if (request()->user()->role === 'manager')
                         Manager hanya dapat mengimpor tarif.
@@ -22,17 +22,17 @@
                 @csrf
                 <div class="flex-1 min-w-0">
                     <label for="csvFile" class="block text-xs font-semibold text-[#1E293B] mb-1.5">File CSV</label>
-                    <input type="file" id="csvFile" name="file" accept=".csv,text/csv" required class="w-full px-3 py-2 text-sm border border-[#DFE4EA] rounded-md bg-[#F7F8FA] text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                    <input type="file" id="csvFile" name="file" accept=".csv,text/csv" required class="w-full px-3 py-2 text-sm border border-[#DFE4EA] rounded-md bg-[#F8FAFC] text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                     <small class="block mt-1.5 text-xs text-[#52606D]">Maksimal 10 MB. Baris pertama wajib nama kolom.</small>
                 </div>
-                <button type="submit" class="px-5 py-2.5 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer">Periksa</button>
+                <button type="submit" class="px-5 py-2.5 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer">Periksa</button>
             </form>
 
             <div class="mt-6 pt-5 border-t border-[#DFE4EA]">
                 <strong class="block text-xs font-semibold text-[#52606D] uppercase tracking-wider mb-2.5">Jenis data didukung</strong>
                 <div class="flex flex-wrap gap-2">
                     @forelse ($jenisDiizinkan as $jenis)
-                        <span class="px-2.5 py-1 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] text-xs font-medium text-[#1E293B]">{{ match ($jenis) {
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#DFE4EA] text-xs font-medium text-[#1E293B]">{{ match ($jenis) {
                             'staf' => 'Karyawan / Staf',
                             'kurir' => 'Kurir',
                             'pelanggan' => 'Pelanggan',
@@ -46,11 +46,11 @@
                 </div>
 
                 <details class="mt-4 pt-4 border-t border-[#DFE4EA]">
-                    <summary class="text-xs font-semibold text-[#0F2942] cursor-pointer hover:text-[#C88A2E]">Lihat format kolom CSV</summary>
+                    <summary class="text-xs font-semibold text-[#0F2137] cursor-pointer hover:text-[#D48D2A]">Lihat format kolom CSV</summary>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                         @foreach ($jenisDiizinkan as $jenis)
-                            <div class="p-3 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] space-y-1">
-                                <strong class="block text-xs font-semibold text-[#0F2942]">{{ match ($jenis) {
+                            <div class="p-3 rounded-md bg-[#F8FAFC] border border-[#DFE4EA] space-y-1">
+                                <strong class="block text-xs font-semibold text-[#0F2137]">{{ match ($jenis) {
                                     'staf' => 'Karyawan / Staf',
                                     'kurir' => 'Kurir',
                                     'pelanggan' => 'Pelanggan',
@@ -86,21 +86,21 @@
             <section class="bg-white border border-[#DFE4EA] rounded-lg p-6 space-y-5">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-[#52606D]">Hasil Pemeriksaan</span>
-                    <h2 class="text-lg font-bold text-[#0F2942] mt-0.5">{{ $preview['label'] }}</h2>
+                    <h2 class="text-lg font-bold text-[#0F2137] mt-0.5">{{ $preview['label'] }}</h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <span class="block text-xs text-[#52606D]">Baris ditemukan</span>
-                        <strong class="block mt-1 text-xl font-bold text-[#0F2942] tabular-nums">{{ number_format($preview['jumlah_baris'], 0, ',', '.') }}</strong>
+                        <strong class="block mt-1 text-xl font-bold text-[#0F2137] tabular-nums">{{ number_format($preview['jumlah_baris'], 0, ',', '.') }}</strong>
                     </div>
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <span class="block text-xs text-[#52606D]">Lolos validasi</span>
                         <strong class="block mt-1 text-xl font-bold text-[#135D33] tabular-nums">{{ number_format($preview['jumlah_siapan'], 0, ',', '.') }}</strong>
                     </div>
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <span class="block text-xs text-[#52606D]">Kolom terdeteksi</span>
-                        <strong class="block mt-1 text-xl font-bold text-[#0F2942] tabular-nums">{{ count($preview['kolom']) }}</strong>
+                        <strong class="block mt-1 text-xl font-bold text-[#0F2137] tabular-nums">{{ count($preview['kolom']) }}</strong>
                     </div>
                 </div>
 
@@ -131,7 +131,7 @@
 
                 <div class="bg-white border border-[#DFE4EA] rounded-lg overflow-x-auto">
                     <table class="w-full min-w-[680px] text-left border-collapse text-xs">
-                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                        <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                             <tr class="font-semibold uppercase tracking-wider text-[#52606D]">
                                 @foreach ($preview['kolom'] as $kolom)
                                     <th class="px-3.5 py-2.5 whitespace-nowrap">{{ str_replace('_', ' ', ucfirst($kolom)) }}</th>
@@ -156,7 +156,7 @@
                         @csrf
                         <input type="hidden" name="token" value="{{ $preview['token'] }}">
                         <p class="text-xs text-[#52606D]">Semua baris valid.</p>
-                        <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer">Impor {{ number_format($preview['jumlah_siapan'], 0, ',', '.') }}</button>
+                        <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer">Impor {{ number_format($preview['jumlah_siapan'], 0, ',', '.') }}</button>
                     </form>
                 @else
                     <div class="p-3.5 rounded-md bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-medium">

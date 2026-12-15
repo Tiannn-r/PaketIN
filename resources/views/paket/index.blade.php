@@ -7,7 +7,7 @@
 @section('actions')
     @if (request()->user()->role === 'admin')
         <button type="button"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer"
                 data-open-package-create>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/><path d="M12 5v14"/>
@@ -21,7 +21,7 @@
     <div data-pagination data-page-size="10" class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full min-w-[860px] text-left border-collapse">
-                <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                     <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                         <th class="px-4 py-3">Resi</th>
                         <th class="px-4 py-3">Pengirim</th>
@@ -46,7 +46,7 @@
                         @endphp
                         <tr data-page-item class="hover:bg-slate-50 transition-colors">
                             <td class="px-4 py-3.5 whitespace-nowrap">
-                                <a href="{{ route('paket.show', $paket) }}" class="font-mono text-xs font-semibold text-[#0F2942] hover:text-[#C88A2E] hover:underline">
+                                <a href="{{ route('paket.show', $paket) }}" class="font-mono text-xs font-semibold text-[#0F2137] hover:text-[#D48D2A] hover:underline">
                                     {{ $paket->no_resi }}
                                 </a>
                             </td>
@@ -56,7 +56,7 @@
                             <td class="px-4 py-3.5 text-[#52606D] whitespace-nowrap">
                                 {{ $paket->zona ?? '-' }}
                                 @if ($paket->status_zona)
-                                    <span class="ml-1 px-1.5 py-0.5 text-[10px] font-medium rounded bg-[#F7F8FA] border border-[#DFE4EA] text-[#52606D]">manual</span>
+                                    <span class="ml-1 px-1.5 py-0.5 text-[10px] font-medium rounded bg-[#F8FAFC] border border-[#DFE4EA] text-[#52606D]">manual</span>
                                 @endif
                             </td>
                             <td class="px-4 py-3.5 text-[#52606D]">{{ $paket->layanan }}</td>
@@ -88,7 +88,7 @@
         <div class="form-modal-backdrop" id="packageCreateModal" data-form-url="{{ route('paket.create') }}" data-open-on-load="{{ ($errors->any() || session('perlu_zona_manual')) ? 'true' : 'false' }}" aria-hidden="true" hidden>
             <section class="w-full max-w-xl max-h-[calc(100vh-2rem)] overflow-y-auto bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="packageFormTitle">
                 <div class="pb-4 mb-5 border-b border-[#DFE4EA]">
-                    <h2 id="packageFormTitle" class="text-lg font-bold text-[#0F2942]">Tambah Paket</h2>
+                    <h2 id="packageFormTitle" class="text-lg font-bold text-[#0F2137]">Tambah Paket</h2>
                 </div>
 
                 @if ($errors->any())
@@ -103,7 +103,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
                             <label for="idPelanggan" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Pengirim</label>
-                            <select name="id_pelanggan" id="idPelanggan" data-selected="{{ old('id_pelanggan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <select name="id_pelanggan" id="idPelanggan" data-selected="{{ old('id_pelanggan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                                 <option value="">Memuat pelanggan...</option>
                             </select>
                             @error('id_pelanggan')
@@ -113,7 +113,7 @@
 
                         <div>
                             <label for="namaPenerima" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Nama Penerima</label>
-                            <input type="text" id="namaPenerima" name="nama_penerima" value="{{ old('nama_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="namaPenerima" name="nama_penerima" value="{{ old('nama_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('nama_penerima')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -121,7 +121,7 @@
 
                         <div>
                             <label for="teleponPenerima" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Telepon Penerima</label>
-                            <input type="text" id="teleponPenerima" name="telepon_penerima" value="{{ old('telepon_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="teleponPenerima" name="telepon_penerima" value="{{ old('telepon_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('telepon_penerima')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -129,7 +129,7 @@
 
                         <div class="sm:col-span-2">
                             <label for="alamatPenerima" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Alamat Penerima</label>
-                            <input type="text" id="alamatPenerima" name="alamat_penerima" value="{{ old('alamat_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="alamatPenerima" name="alamat_penerima" value="{{ old('alamat_penerima') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('alamat_penerima')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -137,7 +137,7 @@
 
                         <div>
                             <label for="kotaTujuan" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Kota Tujuan</label>
-                            <input type="text" id="kotaTujuan" name="kota_tujuan" value="{{ old('kota_tujuan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="kotaTujuan" name="kota_tujuan" value="{{ old('kota_tujuan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('kota_tujuan')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -145,7 +145,7 @@
 
                         <div>
                             <label for="beratPaket" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Berat (kg)</label>
-                            <input type="number" id="beratPaket" name="berat" step="0.01" min="0.01" value="{{ old('berat') }}" placeholder="0.00" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="number" id="beratPaket" name="berat" step="0.01" min="0.01" value="{{ old('berat') }}" placeholder="0.00" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('berat')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -153,7 +153,7 @@
 
                         <div class="sm:col-span-2">
                             <label for="layananPaket" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Layanan</label>
-                            <select name="layanan" id="layananPaket" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <select name="layanan" id="layananPaket" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                                 <option value="Reguler" @selected(old('layanan') === 'Reguler')>Reguler</option>
                                 <option value="Express" @selected(old('layanan') === 'Express')>Express</option>
                             </select>
@@ -163,16 +163,16 @@
                         </div>
                     </div>
 
-                    <div class="p-3 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <label class="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1E293B] cursor-pointer">
-                            <input type="checkbox" name="status_pembayaran" value="1" id="cekCod" @checked(old('status_pembayaran')) class="w-4 h-4 accent-[#0F2942] rounded">
+                            <input type="checkbox" name="status_pembayaran" value="1" id="cekCod" @checked(old('status_pembayaran')) class="w-4 h-4 accent-[#0F2137] rounded">
                             <span>Paket COD</span>
                         </label>
                     </div>
 
                     <div id="kolomNilaiCod" @if (!old('status_pembayaran')) hidden @endif>
                         <label for="nilaiCod" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Nilai COD (Rp)</label>
-                        <input type="number" id="nilaiCod" name="nilai_cod" min="1" value="{{ old('nilai_cod') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                        <input type="number" id="nilaiCod" name="nilai_cod" min="1" value="{{ old('nilai_cod') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                         @error('nilai_cod')
                             <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                         @enderror
@@ -184,7 +184,7 @@
                             <p class="text-xs text-[#92400E]">Pilih zona tujuan secara manual.</p>
                             <div>
                                 <label for="zonaManual" class="block text-xs font-semibold text-[#1E293B] mb-1">Zona Tujuan</label>
-                                <select name="zona_manual" id="zonaManual" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                                <select name="zona_manual" id="zonaManual" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                                     <option value="">Pilih zona</option>
                                     <option value="1" @selected(old('zona_manual') == 1)>Zona 1 - Bandung Raya</option>
                                     <option value="2" @selected(old('zona_manual') == 2)>Zona 2 - Jawa Barat lainnya</option>
@@ -198,8 +198,8 @@
                     @endif
 
                     <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-create>Batal</button>
-                        <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
+                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-package-create>Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
                     </div>
                 </form>
             </section>

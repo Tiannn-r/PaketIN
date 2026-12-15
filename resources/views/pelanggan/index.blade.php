@@ -7,7 +7,7 @@
 @section('actions')
     @if (request()->user()->role === 'admin')
         <button type="button"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer"
                 data-open-customer-modal>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/><path d="M12 5v14"/>
@@ -21,7 +21,7 @@
     <div data-pagination data-page-size="10" class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full min-w-[640px] text-left border-collapse">
-                <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                     <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                         <th class="px-4 py-3">Nama</th>
                         <th class="px-4 py-3">Telepon</th>
@@ -35,7 +35,7 @@
                 <tbody data-page-items class="divide-y divide-[#DFE4EA] text-sm">
                     @forelse ($daftar as $p)
                         <tr data-page-item class="hover:bg-slate-50 transition-colors">
-                            <td class="px-4 py-3.5 font-semibold text-[#0F2942]">{{ $p->nama }}</td>
+                            <td class="px-4 py-3.5 font-semibold text-[#0F2137]">{{ $p->nama }}</td>
                             <td class="px-4 py-3.5 text-[#1E293B] whitespace-nowrap">{{ $p->telepon }}</td>
                             <td class="px-4 py-3.5 text-[#52606D]">{{ $p->alamat }}</td>
                             <td class="px-4 py-3.5 text-[#52606D] whitespace-nowrap">{{ $p->kota }}</td>
@@ -43,7 +43,7 @@
                                 <td class="px-4 py-3.5 text-right whitespace-nowrap">
                                     <button
                                         type="button"
-                                        class="px-3 py-1.5 text-xs font-semibold text-[#0F2942] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+                                        class="px-3 py-1.5 text-xs font-semibold text-[#0F2137] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                                         data-open-customer-modal
                                         data-customer-id="{{ $p->getKey() }}"
                                         data-update-url="{{ route('pelanggan.update', $p) }}"
@@ -80,10 +80,10 @@
             <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
                 <div class="flex items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DFE4EA]">
                     <div>
-                        <h2 id="customerModalTitle" class="text-lg font-bold text-[#0F2942]">Tambah Pelanggan</h2>
+                        <h2 id="customerModalTitle" class="text-lg font-bold text-[#0F2137]">Tambah Pelanggan</h2>
                         <p id="customerModalDescription" class="text-xs text-[#52606D] mt-0.5">Informasi pelanggan</p>
                     </div>
-                    <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F7F8FA] cursor-pointer" data-close-customer-modal aria-label="Tutup">&times;</button>
+                    <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F8FAFC] cursor-pointer" data-close-customer-modal aria-label="Tutup">&times;</button>
                 </div>
 
                 <form
@@ -100,7 +100,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="customerName" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Nama</label>
-                            <input type="text" id="customerName" name="nama" value="{{ old('nama') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="customerName" name="nama" value="{{ old('nama') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('nama')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -108,7 +108,7 @@
 
                         <div>
                             <label for="customerPhone" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Telepon</label>
-                            <input type="text" id="customerPhone" name="telepon" value="{{ old('telepon') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="customerPhone" name="telepon" value="{{ old('telepon') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('telepon')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -116,7 +116,7 @@
 
                         <div>
                             <label for="customerAddress" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Alamat</label>
-                            <input type="text" id="customerAddress" name="alamat" value="{{ old('alamat') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="customerAddress" name="alamat" value="{{ old('alamat') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('alamat')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -124,7 +124,7 @@
 
                         <div>
                             <label for="customerCity" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Kota</label>
-                            <input type="text" id="customerCity" name="kota" value="{{ old('kota') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="customerCity" name="kota" value="{{ old('kota') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('kota')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -132,8 +132,8 @@
                     </div>
 
                     <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-customer-modal>Batal</button>
-                        <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
+                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-customer-modal>Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
                     </div>
                 </form>
             </section>

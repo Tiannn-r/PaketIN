@@ -7,11 +7,11 @@
 @section('actions')
     @if (request()->user()->role === 'admin')
         @if ($paket->status === 'Diterima')
-            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="transitModal">Ke Transit</button>
+            <button type="button" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="transitModal">Ke Transit</button>
         @elseif ($paket->status === 'Transit' || ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal < 2))
-            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="tugaskanModal">Tugaskan</button>
+            <button type="button" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="tugaskanModal">Tugaskan</button>
         @elseif ($paket->status === 'Gagal Kirim' && $paket->jumlah_gagal >= 2)
-            <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="returModal">Set Retur</button>
+            <button type="button" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="returModal">Set Retur</button>
         @endif
     @endif
 @endsection
@@ -31,7 +31,7 @@
         {{-- INFORMASI PENGIRIMAN --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">Informasi Pengiriman</h2>
+                <h2 class="text-sm font-bold text-[#0F2137]">Informasi Pengiriman</h2>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $detailBadge }}">{{ $paket->status }}</span>
                     @if ($paket->perlu_verifikasi)
@@ -42,7 +42,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-sm">
                 <div class="pb-3 border-b border-[#DFE4EA]/60">
                     <span class="block text-xs text-[#52606D]">Nomor Resi</span>
-                    <strong class="block mt-0.5 font-mono text-[#0F2942]">{{ $paket->no_resi }}</strong>
+                    <strong class="block mt-0.5 font-mono text-[#0F2137]">{{ $paket->no_resi }}</strong>
                 </div>
                 <div class="pb-3 border-b border-[#DFE4EA]/60">
                     <span class="block text-xs text-[#52606D]">Pengirim</span>
@@ -94,25 +94,25 @@
         {{-- RINCIAN BIAYA --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
             <div class="pb-3.5 mb-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">Rincian Biaya</h2>
+                <h2 class="text-sm font-bold text-[#0F2137]">Rincian Biaya</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                     <span class="block text-xs text-[#52606D]">Ongkir</span>
                     <strong class="block mt-1 tabular-nums text-[#1E293B]">{{ $paket->ongkir !== null ? 'Rp' . number_format($paket->ongkir, 0, ',', '.') : 'Belum dihitung' }}</strong>
                 </div>
                 @if ($paket->status_pembayaran)
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <span class="block text-xs text-[#52606D]">Biaya COD</span>
                         <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->biaya_cod, 0, ',', '.') }}</strong>
                     </div>
                 @endif
-                <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#0F2942]/20">
+                <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#0F2137]/20">
                     <span class="block text-xs text-[#52606D]">Dibayar Pengirim di Loket</span>
-                    <strong class="block mt-1 tabular-nums text-[#0F2942]">Rp{{ number_format(($paket->ongkir ?? 0) + $paket->biaya_cod, 0, ',', '.') }}</strong>
+                    <strong class="block mt-1 tabular-nums text-[#0F2137]">Rp{{ number_format(($paket->ongkir ?? 0) + $paket->biaya_cod, 0, ',', '.') }}</strong>
                 </div>
                 @if ($paket->status_pembayaran)
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                         <span class="block text-xs text-[#52606D]">Nilai COD dari Penerima</span>
                         <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
                     </div>
@@ -124,31 +124,31 @@
         @if ($paket->status_pembayaran)
             <section class="bg-white border border-[#DFE4EA] rounded-lg p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#DFE4EA]">
-                    <h2 class="text-sm font-bold text-[#0F2942]">Setoran COD</h2>
+                    <h2 class="text-sm font-bold text-[#0F2137]">Setoran COD</h2>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $paket->setoran ? 'bg-[#E6F4EA] text-[#135D33]' : 'bg-[#FEF3C7] text-[#92400E]' }}">
                         {{ $paket->setoran ? 'Sudah Disetor' : 'Belum Disetor' }}
                     </span>
                 </div>
                 @if ($paket->setoran)
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                        <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                             <span class="block text-xs text-[#52606D]">Jumlah Setoran</span>
                             <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->setoran->jumlah, 0, ',', '.') }}</strong>
                         </div>
-                        <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA]">
+                        <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA]">
                             <span class="block text-xs text-[#52606D]">Waktu Setoran</span>
                             <strong class="block mt-1 text-[#1E293B]">{{ $paket->setoran->disetor_pada->format('d-m-Y H:i') }}</strong>
                         </div>
                     </div>
                 @else
-                    <div class="p-3.5 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] text-sm">
+                    <div class="p-3.5 rounded-md bg-[#F8FAFC] border border-[#DFE4EA] text-sm">
                         <span class="block text-xs text-[#52606D]">Jumlah yang Harus Disetor</span>
                         <strong class="block mt-1 tabular-nums text-[#1E293B]">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
                     </div>
                     @if (request()->user()->role === 'admin')
                         @if ($paket->status === 'Terkirim')
                             <div class="mt-4">
-                                <button type="button" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="setoranModal">Catat Setoran</button>
+                                <button type="button" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer" data-open-package-modal="setoranModal">Catat Setoran</button>
                             </div>
                         @else
                             <p class="mt-3 text-xs text-[#52606D]">Setoran dicatat setelah status Terkirim.</p>
@@ -163,12 +163,12 @@
         {{-- RIWAYAT STATUS --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">Riwayat Status</h2>
+                <h2 class="text-sm font-bold text-[#0F2137]">Riwayat Status</h2>
             </div>
             <div data-pagination data-page-size="10">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[640px] text-left border-collapse">
-                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                        <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                             <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                                 <th class="px-4 py-3">Waktu</th>
                                 <th class="px-4 py-3">Dari</th>
@@ -209,7 +209,7 @@
 
         {{-- TOMBOL BAGIAN BAWAH --}}
         <div class="flex justify-end">
-            <a href="{{ route('paket.index') }}" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F7F8FA] text-sm font-semibold transition-colors">Kembali</a>
+            <a href="{{ route('paket.index') }}" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F8FAFC] text-sm font-semibold transition-colors">Kembali</a>
         </div>
     </div>
 
@@ -219,16 +219,16 @@
             <div class="form-modal-backdrop" id="setoranModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
                 <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="setoranModalTitle">
                     <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
-                        <h2 id="setoranModalTitle" class="text-lg font-bold text-[#0F2942]">Catat Setoran COD</h2>
+                        <h2 id="setoranModalTitle" class="text-lg font-bold text-[#0F2137]">Catat Setoran COD</h2>
                     </div>
                     <form method="POST" action="{{ route('paket.setoran', $paket) }}" class="space-y-4">
                         @csrf
-                        <p class="p-3 rounded-md bg-[#F7F8FA] border border-[#DFE4EA] text-sm text-[#1E293B]">
+                        <p class="p-3 rounded-md bg-[#F8FAFC] border border-[#DFE4EA] text-sm text-[#1E293B]">
                             Jumlah setoran: <strong class="tabular-nums">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</strong>
                         </p>
                         <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
-                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Simpan</button>
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold cursor-pointer">Simpan</button>
                         </div>
                     </form>
                 </section>
@@ -240,7 +240,7 @@
             <div class="form-modal-backdrop" id="transitModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
                 <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="transitModalTitle">
                     <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
-                        <h2 id="transitModalTitle" class="text-lg font-bold text-[#0F2942]">Ke Transit</h2>
+                        <h2 id="transitModalTitle" class="text-lg font-bold text-[#0F2137]">Ke Transit</h2>
                     </div>
                     <form method="POST" action="{{ route('paket.transit', $paket) }}" class="space-y-4">
                         @csrf
@@ -249,11 +249,11 @@
                         @enderror
                         <div>
                             <label for="catatanTransit" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
-                            <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="catatanTransit" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                         </div>
                         <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
-                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Proses</button>
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold cursor-pointer">Proses</button>
                         </div>
                     </form>
                 </section>
@@ -265,7 +265,7 @@
             <div class="form-modal-backdrop" id="tugaskanModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
                 <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="tugaskanModalTitle">
                     <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
-                        <h2 id="tugaskanModalTitle" class="text-lg font-bold text-[#0F2942]">Tugaskan Kurir</h2>
+                        <h2 id="tugaskanModalTitle" class="text-lg font-bold text-[#0F2137]">Tugaskan Kurir</h2>
                     </div>
                     <form method="POST" action="{{ route('paket.tugaskan', $paket) }}" class="space-y-4">
                         @csrf
@@ -274,7 +274,7 @@
                         @enderror
                         <div>
                             <label for="idKurir" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Pilih Kurir</label>
-                            <select name="id_kurir" id="idKurir" required class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <select name="id_kurir" id="idKurir" required class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                                 <option value="">Pilih kurir</option>
                                 @foreach ($daftarKurirAktif as $kurir)
                                     <option value="{{ $kurir->id }}" @selected(old('id_kurir') == $kurir->id)>{{ $kurir->kode }} - {{ $kurir->nama }} ({{ $kurir->jumlah_paket_dikirim }} paket Dikirim)</option>
@@ -286,14 +286,14 @@
                         </div>
                         <div>
                             <label for="catatanTugaskan" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
-                            <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="catatanTugaskan" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('catatan')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
                         </div>
                         <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
-                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Tugaskan</button>
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold cursor-pointer">Tugaskan</button>
                         </div>
                     </form>
                 </section>
@@ -305,7 +305,7 @@
             <div class="form-modal-backdrop" id="returModal" data-package-action-modal data-open-on-load="{{ $errors->any() ? 'true' : 'false' }}" aria-hidden="true" hidden>
                 <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="returModalTitle">
                     <div class="pb-4 mb-4 border-b border-[#DFE4EA]">
-                        <h2 id="returModalTitle" class="text-lg font-bold text-[#0F2942]">Set Retur</h2>
+                        <h2 id="returModalTitle" class="text-lg font-bold text-[#0F2137]">Set Retur</h2>
                         <p class="text-xs text-[#52606D] mt-0.5">Gagal kirim 2 kali.</p>
                     </div>
                     <form method="POST" action="{{ route('paket.retur', $paket) }}" class="space-y-4">
@@ -315,11 +315,11 @@
                         @enderror
                         <div>
                             <label for="catatanRetur" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Catatan (opsional)</label>
-                            <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="catatanRetur" name="catatan" value="{{ old('catatan') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                         </div>
                         <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
-                            <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold cursor-pointer">Set Retur</button>
+                            <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-package-modal>Batal</button>
+                            <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold cursor-pointer">Set Retur</button>
                         </div>
                     </form>
                 </section>

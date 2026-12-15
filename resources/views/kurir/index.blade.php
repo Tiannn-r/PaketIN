@@ -7,7 +7,7 @@
 @section('actions')
     @if (request()->user()->role === 'admin')
         <button type="button"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer"
                 data-open-courier-modal>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/><path d="M12 5v14"/>
@@ -29,7 +29,7 @@
     <div data-pagination data-page-size="10" class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full min-w-[700px] text-left border-collapse">
-                <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                     <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                         <th class="px-4 py-3">Kode</th>
                         <th class="px-4 py-3">Nama</th>
@@ -45,7 +45,7 @@
                 <tbody data-page-items class="divide-y divide-[#DFE4EA] text-sm">
                     @forelse ($daftarKurir as $kurir)
                         <tr data-page-item class="hover:bg-slate-50 transition-colors">
-                            <td class="px-4 py-3.5 font-mono text-xs font-semibold text-[#0F2942] whitespace-nowrap">{{ $kurir->kode }}</td>
+                            <td class="px-4 py-3.5 font-mono text-xs font-semibold text-[#0F2137] whitespace-nowrap">{{ $kurir->kode }}</td>
                             <td class="px-4 py-3.5 font-semibold text-[#1E293B]">{{ $kurir->nama }}</td>
                             <td class="px-4 py-3.5 text-[#52606D] whitespace-nowrap">{{ $kurir->telepon }}</td>
                             <td class="px-4 py-3.5 whitespace-nowrap">
@@ -59,7 +59,7 @@
                                 <td class="px-4 py-3.5 whitespace-nowrap">
                                     <div class="flex items-center justify-end gap-1.5">
                                         <button type="button"
-                                                class="px-2.5 py-1.5 text-xs font-semibold text-[#0F2942] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+                                                class="px-2.5 py-1.5 text-xs font-semibold text-[#0F2137] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                                                 data-open-courier-modal
                                                 data-kurir-id="{{ $kurir->getKey() }}"
                                                 data-update-url="{{ route('kurir.update', $kurir) }}"
@@ -80,7 +80,7 @@
 
                                         <form method="POST" action="{{ route('kurir.reset', $kurir) }}" onsubmit="return confirm('Reset password kurir ini?')" class="m-0">
                                             @csrf
-                                            <button type="submit" class="px-2.5 py-1.5 text-xs font-semibold text-[#52606D] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F7F8FA] transition-colors cursor-pointer">Reset</button>
+                                            <button type="submit" class="px-2.5 py-1.5 text-xs font-semibold text-[#52606D] border border-[#DFE4EA] rounded-md bg-white hover:bg-[#F8FAFC] transition-colors cursor-pointer">Reset</button>
                                         </form>
                                     </div>
                                 </td>
@@ -111,10 +111,10 @@
             <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="courierModalTitle">
                 <div class="flex items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DFE4EA]">
                     <div>
-                        <h2 id="courierModalTitle" class="text-lg font-bold text-[#0F2942]">Tambah Kurir</h2>
+                        <h2 id="courierModalTitle" class="text-lg font-bold text-[#0F2137]">Tambah Kurir</h2>
                         <p id="courierModalDescription" class="text-xs text-[#52606D] mt-0.5">Informasi kurir</p>
                     </div>
-                    <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F7F8FA] cursor-pointer" data-close-courier-modal aria-label="Tutup">&times;</button>
+                    <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F8FAFC] cursor-pointer" data-close-courier-modal aria-label="Tutup">&times;</button>
                 </div>
 
                 <form
@@ -131,7 +131,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="courierName" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Nama</label>
-                            <input type="text" id="courierName" name="nama" value="{{ old('nama') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="courierName" name="nama" value="{{ old('nama') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('nama')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -139,7 +139,7 @@
 
                         <div>
                             <label for="courierPhone" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Telepon</label>
-                            <input type="text" id="courierPhone" name="telepon" value="{{ old('telepon') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]">
+                            <input type="text" id="courierPhone" name="telepon" value="{{ old('telepon') }}" class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]">
                             @error('telepon')
                                 <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
                             @enderror
@@ -151,8 +151,8 @@
                     </p>
 
                     <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-courier-modal>Batal</button>
-                        <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
+                        <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-courier-modal>Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer">Simpan</button>
                     </div>
                 </form>
             </section>

@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('judul', 'PaketIN')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/paketin-logo-mark.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
     @unless (request()->routeIs('admin.dashboard', 'manager.dashboard'))
         <header class="site-header">
             <div class="site-header__inner">
-                <span class="brand">PaketIN</span>
+                <x-brand-logo variant="dark" size="sm" />
                 <nav class="nav" aria-label="Navigasi utama">
                     <a class="nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
                     <a class="nav-link {{ request()->routeIs('pelanggan.*') ? 'is-active' : '' }}" href="{{ route('pelanggan.index') }}">Pelanggan</a>

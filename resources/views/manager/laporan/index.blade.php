@@ -2,14 +2,14 @@
 
 @section('judul', 'Laporan Pengiriman')
 @section('title', 'Laporan Pengiriman')
-@section('subtitle', $tanggalMulai . ' – ' . $tanggalSelesai)
+@section('subtitle', $tanggalMulai . ' â€“ ' . $tanggalSelesai)
 
 @section('actions')
-    <a href="{{ route('manager.dashboard') }}" class="px-3.5 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F7F8FA] text-sm font-semibold transition-colors">
+    <a href="{{ route('manager.dashboard') }}" class="px-3.5 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F8FAFC] text-sm font-semibold transition-colors">
         Kembali
     </a>
     <button type="button"
-            class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer"
             data-open-report-modal>
         Filter
     </button>
@@ -20,14 +20,14 @@
         {{-- 1. LAPORAN PENGIRIMAN --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">1. Ringkasan Pengiriman</h2>
-                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} – {{ $tanggalSelesai }}</p>
+                <h2 class="text-sm font-bold text-[#0F2137]">1. Ringkasan Pengiriman</h2>
+                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} â€“ {{ $tanggalSelesai }}</p>
             </div>
 
             <div data-pagination data-page-size="10">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[420px] text-left border-collapse">
-                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                        <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                             <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                                 <th class="px-4 py-3">Status</th>
                                 <th class="px-4 py-3 text-right">Jumlah Paket</th>
@@ -60,8 +60,8 @@
                             @endforelse
                         </tbody>
 
-                        <tfoot class="bg-[#F7F8FA] border-t border-[#DFE4EA]">
-                            <tr class="text-sm font-bold text-[#0F2942]">
+                        <tfoot class="bg-[#F8FAFC] border-t border-[#DFE4EA]">
+                            <tr class="text-sm font-bold text-[#0F2137]">
                                 <th class="px-4 py-3">Total Paket</th>
                                 <th class="px-4 py-3 text-right tabular-nums">{{ $laporanPengiriman->sum('jumlah') }}</th>
                             </tr>
@@ -76,14 +76,14 @@
         {{-- 2. PENDAPATAN PER ZONA --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">2. Pendapatan per Zona</h2>
-                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} – {{ $tanggalSelesai }}</p>
+                <h2 class="text-sm font-bold text-[#0F2137]">2. Pendapatan per Zona</h2>
+                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} â€“ {{ $tanggalSelesai }}</p>
             </div>
 
             <div data-pagination data-page-size="10">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[480px] text-left border-collapse">
-                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                        <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                             <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                                 <th class="px-4 py-3">Zona</th>
                                 <th class="px-4 py-3 text-right">Jumlah Paket</th>
@@ -94,9 +94,9 @@
                         <tbody data-page-items class="divide-y divide-[#DFE4EA] text-sm">
                             @forelse ($pendapatanPerZona as $item)
                                 <tr data-page-item class="hover:bg-slate-50 transition-colors">
-                                    <td class="px-4 py-3 font-mono text-xs font-semibold text-[#0F2942]">Zona {{ $item->zona }}</td>
+                                    <td class="px-4 py-3 font-mono text-xs font-semibold text-[#0F2137]">Zona {{ $item->zona }}</td>
                                     <td class="px-4 py-3 text-right tabular-nums text-[#1E293B]">{{ $item->jumlah_paket }}</td>
-                                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-[#0F2942]">Rp{{ number_format($item->total_pendapatan, 0, ',', '.') }}</td>
+                                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-[#0F2137]">Rp{{ number_format($item->total_pendapatan, 0, ',', '.') }}</td>
                                 </tr>
                             @empty
                                 <tr data-page-item>
@@ -107,8 +107,8 @@
                             @endforelse
                         </tbody>
 
-                        <tfoot class="bg-[#F7F8FA] border-t border-[#DFE4EA]">
-                            <tr class="text-sm font-bold text-[#0F2942]">
+                        <tfoot class="bg-[#F8FAFC] border-t border-[#DFE4EA]">
+                            <tr class="text-sm font-bold text-[#0F2137]">
                                 <th class="px-4 py-3">Total</th>
                                 <th class="px-4 py-3 text-right tabular-nums">{{ $pendapatanPerZona->sum('jumlah_paket') }}</th>
                                 <th class="px-4 py-3 text-right tabular-nums">Rp{{ number_format($pendapatanPerZona->sum('total_pendapatan'), 0, ',', '.') }}</th>
@@ -124,14 +124,14 @@
         {{-- 3. REKAP COD --}}
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
-                <h2 class="text-sm font-bold text-[#0F2942]">3. Rekap COD per Kurir</h2>
+                <h2 class="text-sm font-bold text-[#0F2137]">3. Rekap COD per Kurir</h2>
                 <p class="text-xs text-[#52606D] mt-0.5">Paket COD berstatus Terkirim sampai hari ini.</p>
             </div>
 
             <div data-pagination data-page-size="10">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[580px] text-left border-collapse">
-                        <thead class="bg-[#F7F8FA] border-b border-[#DFE4EA]">
+                        <thead class="bg-[#F8FAFC] border-b border-[#DFE4EA]">
                             <tr class="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                                 <th class="px-4 py-3">Kode Kurir</th>
                                 <th class="px-4 py-3">Nama Kurir</th>
@@ -143,7 +143,7 @@
                         <tbody data-page-items class="divide-y divide-[#DFE4EA] text-sm">
                             @forelse ($rekapCodPerKurir as $item)
                                 <tr data-page-item class="hover:bg-slate-50 transition-colors">
-                                    <td class="px-4 py-3 font-mono text-xs font-semibold text-[#0F2942]">{{ $item->kode }}</td>
+                                    <td class="px-4 py-3 font-mono text-xs font-semibold text-[#0F2137]">{{ $item->kode }}</td>
                                     <td class="px-4 py-3 font-semibold text-[#1E293B]">{{ $item->nama }}</td>
                                     <td class="px-4 py-3 text-right font-semibold tabular-nums text-[#92400E]">Rp{{ number_format($item->cod_belum_disetor, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3 text-right font-semibold tabular-nums text-[#135D33]">Rp{{ number_format($item->cod_sudah_disetor, 0, ',', '.') }}</td>
@@ -175,11 +175,11 @@
         <section class="w-full max-w-md bg-white border border-[#DFE4EA] rounded-lg p-6" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
             <div class="flex items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DFE4EA]">
                 <div>
-                    <h2 id="reportModalTitle" class="text-lg font-bold text-[#0F2942]">Filter Periode</h2>
+                    <h2 id="reportModalTitle" class="text-lg font-bold text-[#0F2137]">Filter Periode</h2>
                     <p class="text-xs text-[#52606D] mt-0.5">Pilih rentang tanggal.</p>
                 </div>
 
-                <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F7F8FA] cursor-pointer" data-close-report-modal aria-label="Tutup">&times;</button>
+                <button type="button" class="w-8 h-8 flex items-center justify-center rounded-md border border-[#DFE4EA] text-[#52606D] hover:bg-[#F8FAFC] cursor-pointer" data-close-report-modal aria-label="Tutup">&times;</button>
             </div>
 
             <form method="GET" action="{{ route('manager.laporan.index') }}" id="reportFilterForm" class="space-y-4">
@@ -192,7 +192,7 @@
                             name="tanggal_mulai"
                             value="{{ old('tanggal_mulai', $tanggalMulai) }}"
                             required
-                            class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]"
+                            class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]"
                         >
                         @error('tanggal_mulai')
                             <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
@@ -207,7 +207,7 @@
                             name="tanggal_selesai"
                             value="{{ old('tanggal_selesai', $tanggalSelesai) }}"
                             required
-                            class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2942] focus:ring-1 focus:ring-[#0F2942]"
+                            class="w-full h-10 px-3 text-sm border border-[#DFE4EA] rounded-md bg-white text-[#1E293B] focus:outline-none focus:border-[#0F2137] focus:ring-1 focus:ring-[#0F2137]"
                         >
                         @error('tanggal_selesai')
                             <small class="block mt-1 text-xs text-[#991B1B]">{{ $message }}</small>
@@ -216,10 +216,10 @@
                 </div>
 
                 <div class="flex justify-end gap-2 pt-4 border-t border-[#DFE4EA]">
-                    <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F7F8FA] text-sm font-semibold cursor-pointer" data-close-report-modal>
+                    <button type="button" class="px-4 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#52606D] hover:bg-[#F8FAFC] text-sm font-semibold cursor-pointer" data-close-report-modal>
                         Batal
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-md bg-[#C88A2E] hover:bg-[#B07622] text-white text-sm font-semibold transition-colors cursor-pointer">
+                    <button type="submit" class="px-4 py-2 rounded-md bg-[#D48D2A] hover:bg-[#B8761F] text-white text-sm font-semibold transition-colors cursor-pointer">
                         Terapkan
                     </button>
                 </div>

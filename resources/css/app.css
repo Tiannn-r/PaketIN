@@ -29,7 +29,7 @@
         justify-content: center;
         padding: 1rem;
         overflow-y: auto;
-        background-color: rgba(15, 41, 66, 0.45);
+        background-color: rgba(15, 33, 55, 0.45);
     }
 
     .form-modal-backdrop.is-open {
@@ -44,7 +44,7 @@
         align-items: center;
         justify-content: center;
         padding: 1rem;
-        background-color: rgba(15, 41, 66, 0.45);
+        background-color: rgba(15, 33, 55, 0.45);
     }
 
     .table-pagination {
@@ -85,12 +85,12 @@
     }
 
     .table-pagination__button:hover:not(:disabled) {
-        background-color: #F7F8FA;
+        background-color: #F8FAFC;
     }
 
     .table-pagination__button.is-active {
-        border-color: #0F2942;
-        background-color: #0F2942;
+        border-color: #0F2137;
+        background-color: #0F2137;
         color: #FFFFFF;
     }
 
