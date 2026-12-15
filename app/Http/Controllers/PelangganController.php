@@ -2,24 +2,38 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Pelanggan;
-use App\Support\Telepon;
 use App\Rules\TeleponValid;
+use App\Support\Telepon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 
 class PelangganController extends Controller
 {
-    public function index(){
-        $daftar = Pelanggan::orderBy('nama')->get();
-        return view ('pelanggan.index', compact('daftar'));
-    }
-
-    public function create()
+    public function index(Request $request)
     {
-        return view('pelanggan.form', ['pelanggan' => new Pelanggan()]);
+        $q = trim((string) $request->query('q', ''));
+
+        $daftar = Pelanggan::query()
+            ->when($q !== '', function (Builder $query) use ($q): void {
+                $query->where(function (Builder $sub) use ($q): void {
+                    $sub->where('nama', 'like', "%{$q}%")
+                        ->orWhere('telepon', 'like', "%{$q}%")
+                        ->orWhere('alamat', 'like', "%{$q}%")
+                        ->orWhere('kota', 'like', "%{$q}%");
+                });
+            })
+            ->orderBy('nama')
+            ->paginate(10)
+            ->withQueryString();
+
+        $totalSemuaPelanggan = $q === '' ? $daftar->total() : Pelanggan::query()->count();
+
+        return view('pelanggan.index', compact('daftar', 'q', 'totalSemuaPelanggan'));
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $data = $this->validasi($request);
 
         if (Pelanggan::where('telepon', $data['telepon'])->exists()) {
@@ -27,29 +41,29 @@ class PelangganController extends Controller
         }
 
         Pelanggan::create($data);
+
         return redirect()->route('pelanggan.index')->with('sukses', 'Pelanggan berhasil ditambahkan');
     }
 
-    public function edit (Pelanggan $pelanggan){
-        return view ('pelanggan.form', compact('pelanggan'));
-    }
-
-    public function update (Request $request, Pelanggan $pelanggan){
+    public function update(Request $request, Pelanggan $pelanggan)
+    {
         $data = $this->validasi($request);
 
         $dipakai = Pelanggan::where('telepon', $data['telepon'])
-        ->where('id', '!=', $pelanggan->id)
-        ->exists();
+            ->where('id', '!=', $pelanggan->id)
+            ->exists();
 
-        if($dipakai){
-            return back()->withErrors(['telepon' => 'nomor telepon sudah dipakai pelanggan lain'])-> withInput();
+        if ($dipakai) {
+            return back()->withErrors(['telepon' => 'nomor telepon sudah dipakai pelanggan lain'])->withInput();
         }
 
         $pelanggan->update($data);
+
         return redirect()->route('pelanggan.index')->with('sukses', 'pelanggan berhasil diperbarui');
     }
 
-    public function validasi(Request $request): array{
+    public function validasi(Request $request): array
+    {
         $data = $request->validate([
             'nama' => 'required|string|max:100',
             'telepon' => ['required', new TeleponValid],
