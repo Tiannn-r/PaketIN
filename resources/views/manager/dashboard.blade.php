@@ -2,140 +2,187 @@
 
 @section('judul', 'Dashboard Manager')
 @section('title', 'Dashboard Manager')
-@section('subtitle', 'Halo, ' . request()->user()->nama)
+@section('subtitle', $sapaan . ', ' . request()->user()->nama)
+
+@section('actions')
+    <x-button variant="primary" :href="route('manager.laporan.index')">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        <span>Buka Laporan</span>
+    </x-button>
+@endsection
 
 @section('isi')
-    <div class="space-y-8">
-        {{-- Operasional Utama --}}
-        <section>
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#52606D] mb-3">Operasional Utama</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <a href="{{ route('paket.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Paket</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Data &amp; riwayat paket</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+    @php
+        $adaPerhatian = ($paketMenungguTransit + $paketGagalKirim + $codBelumDisetor) > 0;
+        $maksTujuhHari = max(1, (int) ($grafikTujuhHari->max('jumlah') ?? 0));
+        $totalTujuhHari = (int) ($grafikTujuhHari->sum('jumlah') ?? 0);
+    @endphp
 
-                <a href="{{ route('pelanggan.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Pelanggan</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Direktori pengirim paket</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
-
-                <a href="{{ route('kurir.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Kurir</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Data armada kurir</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+    <div class="space-y-6">
+        {{-- KPI Metric Strip (Read-Only) --}}
+        <section aria-label="Ringkasan metrik">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <x-stat-card label="Total paket" :value="number_format($totalPaket, 0, ',', '.')" />
+                <x-stat-card label="Dalam pengiriman" :value="number_format($dalamPengiriman, 0, ',', '.')" />
+                <x-stat-card label="Pelanggan" :value="number_format($totalPelanggan, 0, ',', '.')" />
+                <x-stat-card label="Kurir aktif" :value="number_format($kurirAktif, 0, ',', '.')" />
             </div>
         </section>
 
-        {{-- Konfigurasi & Laporan --}}
-        <section>
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#52606D] mb-3">Konfigurasi &amp; Akun</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <a href="{{ route('manager.tarif.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Tarif</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Kelola tarif per zona</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+        {{-- Grafik Paket 7 Hari Terakhir (CSS/SVG tanpa library chart) --}}
+        <section aria-label="Paket masuk 7 hari terakhir">
+            <x-card>
+                <x-slot:header>
+                    <div>
+                        <h2 class="text-sm font-semibold text-navy-900">Paket masuk 7 hari terakhir</h2>
+                        <p class="text-xs text-muted mt-0.5 tabular-nums">Total {{ number_format($totalTujuhHari, 0, ',', '.') }} paket masuk</p>
+                    </div>
+                    <a href="{{ route('manager.laporan.index') }}" class="text-xs font-semibold text-navy-900 hover:text-gold-700 hover:underline">Lihat laporan</a>
+                </x-slot:header>
 
-                <a href="{{ route('manager.laporan.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Laporan</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Pengiriman &amp; setoran COD</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+                @if ($totalTujuhHari === 0)
+                    <x-empty-state
+                        title="Belum ada paket masuk 7 hari terakhir"
+                        description="Grafik akan tampil otomatis setelah ada pengiriman yang tercatat dalam seminggu terakhir."
+                    />
+                @else
+                    <div class="grid grid-cols-7 gap-2 sm:gap-4 items-end pt-4" role="img" aria-label="Grafik batang jumlah paket masuk 7 hari terakhir">
+                        @foreach ($grafikTujuhHari as $hari)
+                            @php
+                                $persen = $hari['jumlah'] > 0 ? max(12, (int) round(($hari['jumlah'] / $maksTujuhHari) * 100)) : 4;
+                            @endphp
+                            <div class="flex flex-col items-center gap-2 min-w-0">
+                                <span class="text-xs font-semibold text-navy-900 tabular-nums">{{ $hari['jumlah'] }}</span>
+                                <div class="w-full max-w-[44px] h-32 flex items-end justify-center bg-bg rounded-control border border-line/60 p-1">
+                                    <div
+                                        class="w-full rounded-[6px] transition-all {{ $hari['jumlah'] > 0 ? 'bg-navy-900' : 'bg-line' }}"
+                                        style="height: {{ $persen }}%;"
+                                        title="{{ $hari['tanggal'] }}: {{ $hari['jumlah'] }} paket"
+                                    ></div>
+                                </div>
+                                <span class="text-[11px] font-medium text-muted tabular-nums">{{ $hari['label'] }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </x-card>
+        </section>
 
-                <a href="{{ route('import.csv.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Import CSV</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Impor tarif zona</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+        {{-- Perlu Perhatian (Read-Only Summary) --}}
+        <section aria-label="Perlu perhatian">
+            <h2 class="text-sm font-semibold text-navy-900 mb-3">Perlu perhatian</h2>
 
-                <a href="{{ route('staf.index') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Karyawan</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Akun Admin &amp; Manager</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
+            @if (! $adaPerhatian)
+                <x-card>
+                    <p class="text-sm text-muted">Semua pengiriman terkendali. Tidak ada paket yang menunggu tindakan.</p>
+                </x-card>
+            @else
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="{{ route('paket.index', ['status' => 'Diterima']) }}" class="block bg-surface border border-line rounded-card p-5 hover:border-navy-900 transition-colors">
+                        <div class="flex items-center justify-between gap-2">
+                            <x-status-badge status="Diterima" />
+                            <span class="text-xs font-medium text-muted">Belum ke Transit</span>
+                        </div>
+                        <p class="mt-3 text-2xl font-bold text-navy-900 tabular-nums">{{ number_format($paketMenungguTransit, 0, ',', '.') }}</p>
+                        <p class="mt-1 text-xs text-muted">Paket menunggu diproses Admin</p>
+                    </a>
 
-                <a href="{{ route('password.ganti') }}" class="group flex items-center gap-4 p-5 bg-white border border-[#DFE4EA] rounded-lg hover:border-[#0F2137] transition-colors">
-                    <span class="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#DFE4EA] text-[#0F2137] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
-                    </span>
-                    <span class="min-w-0 flex-1">
-                        <strong class="block text-sm font-semibold text-[#1E293B]">Ganti Password</strong>
-                        <small class="block text-xs text-[#52606D] mt-0.5">Keamanan akun Manager</small>
-                    </span>
-                    <svg class="w-4 h-4 text-[#52606D] group-hover:text-[#D48D2A] shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
-            </div>
+                    <a href="{{ route('paket.index', ['status' => 'Gagal Kirim']) }}" class="block bg-surface border border-line rounded-card p-5 hover:border-navy-900 transition-colors">
+                        <div class="flex items-center justify-between gap-2">
+                            <x-status-badge status="Gagal Kirim" />
+                            <span class="text-xs font-medium text-muted">Kendala kirim</span>
+                        </div>
+                        <p class="mt-3 text-2xl font-bold text-navy-900 tabular-nums">{{ number_format($paketGagalKirim, 0, ',', '.') }}</p>
+                        <p class="mt-1 text-xs text-muted">Menunggu penugasan ulang atau retur</p>
+                    </a>
+
+                    <a href="{{ route('manager.laporan.index') }}" class="block bg-surface border border-line rounded-card p-5 hover:border-navy-900 transition-colors">
+                        <div class="flex items-center justify-between gap-2">
+                            <x-status-badge status="Belum Disetor" />
+                            <span class="text-xs font-medium text-muted">Setoran COD</span>
+                        </div>
+                        <p class="mt-3 text-2xl font-bold text-navy-900 tabular-nums">{{ number_format($codBelumDisetor, 0, ',', '.') }}</p>
+                        <p class="mt-1 text-xs text-muted tabular-nums">Total Rp{{ number_format($codBelumDisetorNominal, 0, ',', '.') }}</p>
+                    </a>
+                </div>
+            @endif
+        </section>
+
+        {{-- Alur Status Paket --}}
+        <section aria-label="Alur status paket">
+            <x-card>
+                <x-slot:header>
+                    <h2 class="text-sm font-semibold text-navy-900">Alur status paket</h2>
+                    <a href="{{ route('paket.index') }}" class="text-xs font-semibold text-navy-900 hover:text-gold-700 hover:underline">Lihat semua</a>
+                </x-slot:header>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    @foreach ($alurStatus as $tahap)
+                        <a href="{{ route('paket.index', ['status' => $tahap['status']]) }}"
+                           class="group flex flex-col justify-between p-4 rounded-control border border-line bg-bg hover:border-navy-900 hover:bg-surface transition-colors">
+                            <div class="flex items-center justify-between gap-2">
+                                <x-status-badge :status="$tahap['status']" />
+                                @if (! $loop->last)
+                                    <svg class="hidden lg:block w-4 h-4 text-gold-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                @endif
+                            </div>
+                            <p class="mt-3 text-2xl font-bold text-navy-900 tabular-nums">{{ number_format($tahap['jumlah'], 0, ',', '.') }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            </x-card>
+        </section>
+
+        {{-- 5 Paket Terbaru --}}
+        <section aria-label="5 paket terbaru">
+            <x-card :padded="false">
+                <x-slot:header>
+                    <h2 class="text-sm font-semibold text-navy-900">5 paket terbaru</h2>
+                    <a href="{{ route('paket.index') }}" class="text-xs font-semibold text-navy-900 hover:text-gold-700 hover:underline">Daftar paket</a>
+                </x-slot:header>
+
+                @if ($paketTerbaru->isEmpty())
+                    <x-empty-state
+                        title="Belum ada paket"
+                        description="Data paket akan muncul di sini setelah pengiriman dicatat oleh Admin."
+                    />
+                @else
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[640px] text-left border-collapse">
+                            <thead class="bg-bg border-b border-line">
+                                <tr class="text-xs font-semibold text-muted">
+                                    <th class="px-4 py-3">Resi</th>
+                                    <th class="px-4 py-3">Pengirim</th>
+                                    <th class="px-4 py-3">Penerima</th>
+                                    <th class="px-4 py-3">Kota tujuan</th>
+                                    <th class="px-4 py-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-line text-sm">
+                                @foreach ($paketTerbaru as $paket)
+                                    <tr class="hover:bg-bg transition-colors">
+                                        <td class="px-4 py-3 whitespace-nowrap">
+                                            <a href="{{ route('paket.show', $paket) }}" class="font-mono text-xs font-semibold text-navy-900 hover:text-gold-700 hover:underline">
+                                                {{ $paket->no_resi }}
+                                            </a>
+                                        </td>
+                                        <td class="px-4 py-3 font-medium text-ink">{{ $paket->pelanggan?->nama ?? '-' }}</td>
+                                        <td class="px-4 py-3 text-ink">{{ $paket->nama_penerima }}</td>
+                                        <td class="px-4 py-3 text-muted">{{ $paket->kota_tujuan }}</td>
+                                        <td class="px-4 py-3 whitespace-nowrap">
+                                            <x-status-badge :status="$paket->status" />
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </x-card>
         </section>
     </div>
 @endsection

@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Services\DashboardSummaryService;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as BladeView;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer(['admin.dashboard', 'manager.dashboard'], function (BladeView $view): void {
+            if (! array_key_exists('totalPaket', $view->getData())) {
+                $sertakanGrafik = $view->name() === 'manager.dashboard';
+                $view->with(app(DashboardSummaryService::class)->ringkasan($sertakanGrafik));
+            }
+        });
     }
 }
