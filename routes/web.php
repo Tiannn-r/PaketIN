@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CekResiController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImportCsvController;
 use App\Http\Controllers\KurirController;
 use App\Http\Controllers\LaporanController;
@@ -30,11 +31,11 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {
-        Route::get('/dashboard', fn () => view('admin.dashboard'))->name('admin.dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
     });
 
     Route::middleware('role:manager')->prefix('manager')->group(function () {
-        Route::get('/dashboard', fn () => view('manager.dashboard'))->name('manager.dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'manager'])->name('manager.dashboard');
         Route::get('/tarif', [TarifController::class, 'index'])->name('manager.tarif.index');
         Route::put('/tarif/{tarif}', [TarifController::class, 'update'])->name('manager.tarif.update');
         Route::get('/laporan', [LaporanController::class, 'index'])->name('manager.laporan.index');
@@ -60,22 +61,18 @@ Route::middleware('auth')->group(function () {
         Route::get('/tarif', [TarifController::class, 'lihat'])->name('tarif.lihat');
 
         // pelanggan
-        Route::get('/pelanggan/tambah', [PelangganController::class, 'create'])->name('pelanggan.create');
         Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
-        Route::get('/pelanggan/{pelanggan}/ubah', [PelangganController::class, 'edit'])->name('pelanggan.edit');
         Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->name('pelanggan.update');
 
         // kurir
-        Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.create');
         Route::post('/kurir', [KurirController::class, 'store'])->name('kurir.store');
-        Route::get('/kurir/{kurir}/ubah', [KurirController::class, 'edit'])->name('kurir.edit');
         Route::put('/kurir/{kurir}', [KurirController::class, 'update'])->name('kurir.update');
         Route::post('/kurir/{kurir}/nonaktifkan', [KurirController::class, 'nonaktifkan'])->name('kurir.nonaktifkan');
         Route::post('/kurir/{kurir}/aktifkan', [KurirController::class, 'aktifkan'])->name('kurir.aktifkan');
         Route::post('/kurir/{kurir}/reset-password', [KurirController::class, 'resetPassword'])->name('kurir.reset');
 
         // paket dan proses pengiriman
-        Route::get('/paket/tambah', [PaketController::class, 'create'])->name('paket.create');
+        Route::post('/paket/estimasi', [PaketController::class, 'estimasi'])->name('paket.estimasi');
         Route::post('/paket', [PaketController::class, 'store'])->name('paket.store');
         Route::post('/paket/{paket}/transit', [PaketController::class, 'transit'])->name('paket.transit');
         Route::post('/paket/{paket}/tugaskan', [PaketController::class, 'tugaskan'])->name('paket.tugaskan');
