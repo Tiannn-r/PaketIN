@@ -1,1 +1,33 @@
-//
+import { initUiModals } from './ui/modal.js';
+import { initUiToasts } from './ui/toast.js';
+import { initConfirmDialogs } from './ui/confirm-dialog.js';
+import { initPagination } from './modules/pagination.js';
+import { initCustomerModal } from './modules/customer-modal.js';
+import { initCourierModal } from './modules/courier-modal.js';
+import { initTarifModal } from './modules/tarif-modal.js';
+import { initReportFilterModal } from './modules/report-filter-modal.js';
+import { initPackageCodToggle } from './modules/package-cod-toggle.js';
+import { initPackageActionModals } from './modules/package-action-modal.js';
+import { initPackageCreateModal } from './modules/package-create-modal.js';
+import { initCsvImportModal } from './modules/csv-import-modal.js';
+import { initClickableRows } from './modules/clickable-rows.js';
+import { initFormSubmitGuard } from './modules/form-submit-guard.js';
+import { initPasswordToggles } from './modules/password-toggle.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+    initUiModals();
+    initUiToasts();
+    initConfirmDialogs();
+    initPagination();
+    initCustomerModal();
+    initCourierModal();
+    initTarifModal();
+    initReportFilterModal();
+    initPackageCodToggle();
+    initPackageActionModals();
+    initPackageCreateModal();
+    initCsvImportModal();
+    initClickableRows();
+    initFormSubmitGuard();
+    initPasswordToggles();
+});
