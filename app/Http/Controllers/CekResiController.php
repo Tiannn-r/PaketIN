@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Paket;
 use App\Models\RiwayatStatus;
+use Illuminate\Http\Request;
 
 class CekResiController extends Controller
 {
@@ -15,15 +15,22 @@ class CekResiController extends Controller
 
     public function cek(Request $request)
     {
-        $data = $request->validate(['no_resi' => 'required|string|max:20']);
+        $data = $request->validate([
+            'no_resi' => 'required|string|max:20',
+        ], [
+            'no_resi.required' => 'Masukkan nomor resi terlebih dahulu, contoh: PKE-261122-0001.',
+            'no_resi.max' => 'Nomor resi terlalu panjang. Periksa penulisannya, contoh: PKE-261122-0001.',
+        ]);
         $noResi = strtoupper(trim($data['no_resi']));
 
         $paket = Paket::select('id', 'no_resi', 'telepon_penerima', 'status')
             ->where('no_resi', $noResi)
             ->first();
 
-        if (!$paket) {
-            return back()->withErrors(['no_resi' => 'Nomor resi tidak ditemukan.'])->withInput();
+        if (! $paket) {
+            return back()
+                ->withErrors(['no_resi' => 'Nomor resi tidak ditemukan. Periksa penulisannya, contoh: PKE-261122-0001.'])
+                ->withInput();
         }
 
         $telepon = preg_replace('/\D/', '', $paket->telepon_penerima);
