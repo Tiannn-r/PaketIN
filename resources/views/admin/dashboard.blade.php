@@ -28,19 +28,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white border border-[#DFE4EA] rounded-lg p-4">
                     <p class="text-xs font-medium text-[#52606D]">Total Paket</p>
-                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $totalPaket ?? 'â€”' }}</p>
+                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $totalPaket ?? '—' }}</p>
                 </div>
                 <div class="bg-white border border-[#DFE4EA] rounded-lg p-4">
                     <p class="text-xs font-medium text-[#52606D]">Dalam Pengiriman</p>
-                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $dalamPengiriman ?? 'â€”' }}</p>
+                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $dalamPengiriman ?? '—' }}</p>
                 </div>
                 <div class="bg-white border border-[#DFE4EA] rounded-lg p-4">
                     <p class="text-xs font-medium text-[#52606D]">Pelanggan</p>
-                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $totalPelanggan ?? 'â€”' }}</p>
+                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $totalPelanggan ?? '—' }}</p>
                 </div>
                 <div class="bg-white border border-[#DFE4EA] rounded-lg p-4">
                     <p class="text-xs font-medium text-[#52606D]">Kurir Aktif</p>
-                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $kurirAktif ?? 'â€”' }}</p>
+                    <p class="mt-1.5 text-2xl font-bold text-[#0F2137] tabular-nums">{{ $kurirAktif ?? '—' }}</p>
                 </div>
             </div>
         </section>

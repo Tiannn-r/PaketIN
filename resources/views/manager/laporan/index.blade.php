@@ -2,7 +2,7 @@
 
 @section('judul', 'Laporan Pengiriman')
 @section('title', 'Laporan Pengiriman')
-@section('subtitle', $tanggalMulai . ' â€“ ' . $tanggalSelesai)
+@section('subtitle', $tanggalMulai . ' – ' . $tanggalSelesai)
 
 @section('actions')
     <a href="{{ route('manager.dashboard') }}" class="px-3.5 py-2 rounded-md border border-[#DFE4EA] bg-white text-[#1E293B] hover:bg-[#F8FAFC] text-sm font-semibold transition-colors">
@@ -21,7 +21,7 @@
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
                 <h2 class="text-sm font-bold text-[#0F2137]">1. Ringkasan Pengiriman</h2>
-                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} â€“ {{ $tanggalSelesai }}</p>
+                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} – {{ $tanggalSelesai }}</p>
             </div>
 
             <div data-pagination data-page-size="10">
@@ -77,7 +77,7 @@
         <section class="bg-white border border-[#DFE4EA] rounded-lg overflow-hidden">
             <div class="px-5 py-4 border-b border-[#DFE4EA]">
                 <h2 class="text-sm font-bold text-[#0F2137]">2. Pendapatan per Zona</h2>
-                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} â€“ {{ $tanggalSelesai }}</p>
+                <p class="text-xs text-[#52606D] mt-0.5">Periode: {{ $tanggalMulai }} – {{ $tanggalSelesai }}</p>
             </div>
 
             <div data-pagination data-page-size="10">
